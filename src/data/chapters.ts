@@ -8,6 +8,10 @@ const BG = {
   park: 'images/backgrounds/bg-park.webp',
   barangayHall: 'images/backgrounds/bg-barangay-hall.webp',
   sunsetBetter: 'images/backgrounds/bg-sunset-better.webp',
+  playgroundSoil: 'images/backgrounds/bg-playground-soil.webp',
+  poundShelter: 'images/backgrounds/bg-pound-shelter.webp',
+  historySpanish: 'images/backgrounds/bg-history-spanish.webp',
+  schoolyardSoil: 'images/backgrounds/bg-schoolyard-soil.webp',
 } as const;
 
 const CHAR = {
@@ -159,6 +163,8 @@ export const CHAPTERS: Chapter[] = [
     beats: [
       {
         id: 'ch1-1',
+        action: 'walk',
+        ambientEffect: 'sunbeams',
         text: 'On a sunny afternoon in a small neighborhood, Bantay, a cheerful dog with a shiny collar, was enjoying his usual walk with his owner. He loved the neighborhood. The streets were familiar, the neighbors often greeted him, and he always knew that a warm bed and a full bowl of food were waiting for him at home.',
         background: BG.neighborhoodSunny,
         leftCharacter: {
@@ -188,6 +194,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch1-3',
+        action: 'wag',
         speaker: 'Bantay',
         text: '"Hello there! I don\'t think I\'ve seen you around before. What\'s your name?" Bantay asked, wagging his tail.',
         background: BG.alley,
@@ -242,6 +249,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch1-6',
+        action: 'droop',
         speaker: 'Muning',
         text: 'Muning let out a sigh. "No. I\'m just trying to find something to eat."',
         background: BG.alley,
@@ -260,6 +268,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch1-7',
+        action: 'perk-up',
         speaker: 'Bantay',
         text: 'Bantay tilted his head. "But why don\'t you go home? It\'s getting late."',
         background: BG.alley,
@@ -296,6 +305,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch1-9',
+        action: 'droop',
         text: "Bantay's tail stopped wagging. He had never thought much about animals living on the streets. After all, he had a family who fed him, cared for him, and made sure he was safe.",
         background: BG.alley,
         leftCharacter: {
@@ -331,6 +341,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch1-11',
+        action: 'droop',
         speaker: 'Bantay',
         text: 'Bantay lowered his head. "I\'m sorry, Muning. I never realized it was this difficult. But why are there so many animals living on the streets?"',
         background: BG.alley,
@@ -385,6 +396,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch1-14',
+        action: 'nod',
         speaker: 'Muning',
         text: '"Exactly!" Muning replied. "It\'s not only about where we sleep or what we eat. It can also affect the people living in these communities."',
         background: BG.alley,
@@ -403,6 +415,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch1-15',
+        action: 'perk-up',
         speaker: 'Bantay',
         text: '"Then I want to understand," Bantay said. "Maybe there\'s something we can do to help."',
         background: BG.alley,
@@ -439,6 +452,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch1-17',
+        action: 'walk',
+        ambientEffect: 'sunbeams',
         text: 'And so, the two friends began their journey to find Lolo Pusa.',
         background: BG.neighborhoodSunny,
         leftCharacter: {
@@ -474,6 +489,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch2-2',
+        action: 'hop',
         speaker: 'Muning',
         text: '"Lolo!" Muning called. "I brought someone who wants to learn about the stray animal problem."',
         background: BG.oldTree,
@@ -510,6 +526,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch2-4',
+        action: 'perk-up',
         speaker: 'Bantay',
         text: 'Bantay stepped forward. "Muning told me that many animals are struggling on the streets. Has this always been a problem in the Philippines?"',
         background: BG.oldTree,
@@ -546,9 +563,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch2-6',
+        action: 'nod',
+        ambientEffect: 'sepia-grain',
         speaker: 'Lolo Pusa',
         text: '"During the Spanish colonial period in the 1800s, rabies was already recognized as a public health concern. According to historical accounts, anti-rabies vaccines were not yet available in the Philippines. Authorities therefore relied on strict measures to control the dog population and prevent the disease from spreading."',
-        background: BG.oldTree,
+        background: BG.historySpanish,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -565,9 +584,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch2-7',
+        action: 'perk-up',
+        ambientEffect: 'sepia-grain',
         speaker: 'Bantay',
         text: '"Strict measures? What do you mean?" Bantay asked.',
-        background: BG.oldTree,
+        background: BG.historySpanish,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -584,9 +605,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch2-8',
+        action: 'nod',
+        ambientEffect: 'sepia-grain',
         speaker: 'Lolo Pusa',
         text: '"According to reports, Spanish authorities allowed only one dog per household. Any additional dogs were reportedly killed and buried in Luneta. At the time, population control was prioritized because there were few available ways to prevent rabies through vaccination."',
-        background: BG.oldTree,
+        background: BG.historySpanish,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -603,9 +626,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch2-9',
+        action: 'droop',
+        ambientEffect: 'sepia-grain',
         speaker: 'Bantay',
         text: 'Bantay\'s ears drooped. "That sounds terrible for the animals."',
-        background: BG.oldTree,
+        background: BG.historySpanish,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -622,6 +647,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch2-10',
+        action: 'nod',
+        ambientEffect: 'sepia-grain',
         speaker: 'Lolo Pusa',
         text: '"It certainly reflects how differently the problem was approached back then," Lolo Pusa answered. "But the response continued to develop." He pointed his paw toward an old newspaper clipping lying nearby.',
         background: BG.oldTree,
@@ -641,6 +668,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch2-11',
+        action: 'nod',
+        ambientEffect: 'sepia-grain',
         speaker: 'Lolo Pusa',
         text: '"During the American colonial period, the government began establishing more formal rules. On February 4, 1915, Act No. 2461 was passed. It allowed health authorities to require dog owners to muzzle or restrain their animals during serious rabies outbreaks. Owners who disobeyed could face fines of up to ₱200, imprisonment for up to six months, or both."',
         background: BG.oldTree,
@@ -699,6 +728,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch2-14',
+        action: 'nod',
         speaker: 'Muning',
         text: 'Muning nodded. "And that\'s why we\'re still talking about this today."',
         background: BG.oldTree,
@@ -717,6 +747,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch2-15',
+        action: 'nod',
         speaker: 'Lolo Pusa',
         text: 'Lolo Pusa smiled. "Exactly. Understanding the past helps us understand why the problem continues, and what we can do differently."',
         background: BG.oldTree,
@@ -742,6 +773,8 @@ export const CHAPTERS: Chapter[] = [
     beats: [
       {
         id: 'ch3-1',
+        action: 'walk',
+        ambientEffect: 'dust-motes',
         text: "After listening to Lolo Pusa's stories, Bantay began to notice things he had never paid attention to before. On their walk through the neighborhood, they saw cats searching for food near garbage bins, dogs wandering along busy roads, and animals sleeping beside storefronts.",
         background: BG.busyStreet,
         leftCharacter: {
@@ -759,6 +792,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch3-2',
+        action: 'perk-up',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: '"Is this happening everywhere?" Bantay asked.',
         background: BG.busyStreet,
@@ -777,6 +812,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch3-3',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"Unfortunately, the problem reaches communities across the country," Muning replied. "And the numbers show just how serious it has become."',
         background: BG.busyStreet,
@@ -795,6 +832,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch3-4',
+        ambientEffect: 'dust-motes',
         text: 'In 2024, the Philippines had an estimated 32.19 million cats and dogs, and 41% of them were considered homeless. Yet shelters could accommodate only around 3,330 animals—less than 0.03% of the total population. Even more concerning, nearly two-thirds of Filipino pet owners had considered giving up their pets within a year.',
         background: BG.busyStreet,
         leftCharacter: {
@@ -817,6 +855,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch3-5',
+        action: 'hop',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: 'Bantay looked surprised. "That\'s a lot of animals without homes! But why does the population keep growing?"',
         background: BG.busyStreet,
@@ -835,6 +875,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch3-6',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"Several reasons contribute to it," Muning explained. "Some owners abandon their pets when they can no longer care for them. Others allow their animals to roam freely without supervision. And when pets are not spayed or neutered, they can reproduce and contribute to even more unwanted litters."',
         background: BG.busyStreet,
@@ -853,6 +895,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch3-7',
+        action: 'perk-up',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: '"Doesn\'t the government know how many animals there are?" Bantay asked.',
         background: BG.busyStreet,
@@ -871,6 +915,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch3-8',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"That\'s another challenge," Muning answered. "Some estimates used for planning are already outdated. For example, a 2019 estimate placed the number of stray dogs and cats at around 12 million, but that figure has not been updated. There are also differences in how animal populations are estimated."',
         background: BG.busyStreet,
@@ -889,6 +935,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch3-9',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Lolo Pusa',
         text: 'Lolo Pusa, who had been listening nearby, added, "Research has also found that dog population estimates can be much higher than older government assumptions. One study estimated 208.7 dogs per 1,000 people in urban areas and 256.3 in rural areas. When planning relies on inaccurate numbers, communities may not have enough vaccines, funding, or veterinary services."',
         background: BG.busyStreet,
@@ -911,6 +959,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch3-10',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: 'Muning nodded. "And even when services are available, not everyone can afford them. In some areas, willingness to have pets spayed or neutered has been reported to be as low as 10%."',
         background: BG.busyStreet,
@@ -933,6 +983,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch3-11',
+        action: 'droop',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: 'Bantay looked down the street. "So the problem isn\'t just that there are many animals outside. It\'s also that there aren\'t enough resources and preventive programs to stop the population from growing."',
         background: BG.busyStreet,
@@ -951,6 +1003,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch3-12',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"Now you\'re beginning to understand," Muning replied.',
         background: BG.busyStreet,
@@ -977,6 +1031,8 @@ export const CHAPTERS: Chapter[] = [
     beats: [
       {
         id: 'ch4-1',
+        action: 'walk',
+        ambientEffect: 'dust-motes',
         text: 'As the three continued walking, they reached a public park where children were playing. A few dogs wandered nearby, while cats searched for food around the benches. Bantay noticed a sign warning visitors about animal bites.',
         background: BG.park,
         leftCharacter: {
@@ -995,6 +1051,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-2',
+        action: 'perk-up',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: '"Is this what you meant when you said the problem affects people too?" he asked.',
         background: BG.park,
@@ -1014,6 +1072,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-3',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"Yes," Muning replied. "One of the biggest concerns is public health, especially the spread of rabies."',
         background: BG.park,
@@ -1033,6 +1093,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-4',
+        action: 'droop',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: '"Rabies? Isn\'t that a dangerous disease?"',
         background: BG.park,
@@ -1052,6 +1114,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-5',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Lolo Pusa',
         text: '"Very dangerous," Lolo Pusa answered. "Rabies is transmitted through the bites and scratches of infected animals, as well as contact with infected saliva through broken skin or mucous membranes. Once symptoms develop, it is almost always fatal."',
         background: BG.park,
@@ -1071,6 +1135,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-6',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: 'Muning continued, "The Department of Health reported 426 human rabies deaths in the Philippines in 2024, compared with 235 in 2020. In fact, all 426 reported cases in 2024 were fatal. And this problem does not involve stray animals alone. Reports showed that both owned pets and stray animals were involved in rabies transmission."',
         background: BG.park,
@@ -1095,6 +1161,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-7',
+        action: 'droop',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: 'Bantay looked worried. "So even pets with owners can contribute to the problem?"',
         background: BG.park,
@@ -1114,6 +1182,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-8',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"Yes," Muning replied. "An animal\'s ownership status does not automatically make it safe. Vaccination and responsible supervision matter. In 2024, 41% of reported cases involved unvaccinated animals, while 56% involved animals with unknown vaccination status."',
         background: BG.park,
@@ -1137,6 +1207,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-9',
+        action: 'perk-up',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: 'Bantay thought about the dogs he often saw wandering without leashes. "I suppose that\'s why owners need to make sure their pets are vaccinated and properly supervised."',
         background: BG.park,
@@ -1156,6 +1228,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-10',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Lolo Pusa',
         text: '"Exactly," said Lolo Pusa. "And animal bites also place pressure on healthcare services. In the first quarter of 2025 alone, Region 1 recorded 62,638 animal bite cases. Communities need accessible treatment and enough resources to respond to these incidents."',
         background: BG.park,
@@ -1179,6 +1253,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-11',
+        action: 'droop',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: '"That\'s a lot of people needing help," Bantay said.',
         background: BG.park,
@@ -1198,6 +1274,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-12',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"But rabies isn\'t the only health concern," Muning added. "Cats can also carry parasites such as Toxoplasma gondii. A small Metro Manila study involving 59 cats found that 33.33% of stray cats tested positive for antibodies, compared with 7.69% of domestic cats. Research in Cebu also associated cat ownership with a higher risk of human exposure to the parasite."',
         background: BG.park,
@@ -1221,6 +1299,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-13',
+        action: 'droop',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: '"Can it make people sick?" Bantay asked.',
         background: BG.park,
@@ -1240,6 +1320,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-14',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"Yes. It can be especially concerning during pregnancy because infection may lead to complications such as abortion, stillbirth, and fetal abnormalities."',
         background: BG.park,
@@ -1259,6 +1341,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-15',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: 'Bantay paused. "I didn\'t know animal health and human health were so closely connected."',
         background: BG.park,
@@ -1278,6 +1362,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-16',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"They are," Muning replied. "And the same connection can be seen in the cleanliness of our surroundings."',
         background: BG.park,
@@ -1304,9 +1390,11 @@ export const CHAPTERS: Chapter[] = [
     beats: [
       {
         id: 'ch5-1',
+        action: 'walk',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: 'A few steps away, Muning stopped beside a patch of soil where children had been playing. "Look around, Bantay. Do you see the animal waste left in public spaces?"',
-        background: BG.park,
+        background: BG.playgroundSoil,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1323,9 +1411,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch5-2',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: 'Bantay nodded. "I\'ve seen it before, but I never thought much about it."',
-        background: BG.park,
+        background: BG.playgroundSoil,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1342,9 +1432,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch5-3',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"Animal feces can contaminate soil and other surfaces with parasites," Muning explained. "One example is Toxocara, a type of roundworm. Dogs can carry Toxocara canis, while cats can carry Toxocara cati. People, especially children, may become infected after accidentally swallowing parasite eggs from contaminated soil or objects."',
-        background: BG.park,
+        background: BG.playgroundSoil,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1361,9 +1453,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch5-4',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Lolo Pusa',
         text: 'Lolo Pusa added, "Studies in the Philippines have found evidence of these parasites in several communities. In Los Baños, Laguna, 43% of 200 soil samples collected from public schools, backyards, and empty lots contained Toxocara eggs. Among 75 schoolchildren tested, 49% were positive for infection."',
-        background: BG.park,
+        background: BG.schoolyardSoil,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1385,9 +1479,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch5-5',
+        action: 'hop',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: 'Bantay\'s eyes widened. "Almost half of the children?"',
-        background: BG.park,
+        background: BG.schoolyardSoil,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1404,9 +1500,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch5-6',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Lolo Pusa',
         text: '"That was the finding of that particular study," Lolo Pusa clarified. "Another survey in four Laguna towns found parasite eggs in 26% to 38% of soil samples. The prevalence was higher in the urban areas of Calamba and Los Baños than in the rural towns of Bay and Calauan."',
-        background: BG.park,
+        background: BG.schoolyardSoil,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1427,9 +1525,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch5-7',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: 'Muning pointed toward a nearby playground. "Children are particularly vulnerable because they often play with soil and objects that may be contaminated."',
-        background: BG.park,
+        background: BG.playgroundSoil,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1446,9 +1546,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch5-8',
+        action: 'perk-up',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: '"But does that mean all these infections came from stray animals?" Bantay asked.',
-        background: BG.park,
+        background: BG.playgroundSoil,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1465,9 +1567,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch5-9',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"Not necessarily," Muning replied. "Some studies examined owned or household animals rather than strays. They show that animal waste can create a public health hazard, but they do not tell us exactly how much of that hazard comes from stray animals alone."',
-        background: BG.park,
+        background: BG.playgroundSoil,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1484,9 +1588,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch5-10',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Lolo Pusa',
         text: '"That distinction is important," Lolo Pusa said. "We must understand what the research actually tells us."',
-        background: BG.park,
+        background: BG.playgroundSoil,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1503,9 +1609,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch5-11',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: 'Bantay looked at the litter scattered around the park. "So keeping our surroundings clean and making sure animals receive proper care are both important."',
-        background: BG.park,
+        background: BG.playgroundSoil,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1522,9 +1630,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch5-12',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"Yes," Muning said. "Responsible ownership, proper waste disposal, and public education all help protect the community."',
-        background: BG.park,
+        background: BG.playgroundSoil,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1549,6 +1659,8 @@ export const CHAPTERS: Chapter[] = [
     beats: [
       {
         id: 'ch6-1',
+        action: 'limp',
+        ambientEffect: 'dust-motes',
         text: 'As the afternoon grew warmer, the group passed a stray dog limping along the sidewalk. Its fur was patchy, and it moved slowly as it searched for food. Muning watched the dog with concern.',
         background: BG.busyStreet,
         leftCharacter: {
@@ -1567,6 +1679,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch6-2',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"That\'s another part of the problem people sometimes forget," she said. "Stray animals are not simply a problem for the community. They are also victims of it."',
         background: BG.busyStreet,
@@ -1586,6 +1700,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch6-3',
+        action: 'perk-up',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: 'Bantay approached carefully. "What do you mean?"',
         background: BG.busyStreet,
@@ -1605,6 +1721,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch6-4',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"Imagine having to find food every day without knowing where your next meal will come from. Imagine sleeping outside during heavy rain, getting sick without anyone to treat you, or crossing busy roads just to find shelter. That\'s what many animals experience."',
         background: BG.busyStreet,
@@ -1624,6 +1742,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch6-5',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Lolo Pusa',
         text: 'Lolo Pusa nodded. "Dogs and cats living on the streets face hunger, disease, accidents, injuries, and cruelty. Reports based on animal welfare estimates have described thousands of animals dying or being euthanized each year because of disease, hunger, wounds, and limited resources."',
         background: BG.busyStreet,
@@ -1643,9 +1763,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch6-6',
+        action: 'perk-up',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: '"But shouldn\'t animal pounds help them?" Bantay asked.',
-        background: BG.busyStreet,
+        background: BG.poundShelter,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1662,9 +1784,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch6-7',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"They are meant to help manage animals found roaming in public spaces," Muning explained. "But many pounds and shelters have limited space and resources. Reports have described hundreds of animals being euthanized in municipal pounds every month. There have also been allegations of neglect in a village pound in Dasmariñas, Cavite, where impounded cats were reportedly left without adequate care."',
-        background: BG.busyStreet,
+        background: BG.poundShelter,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1681,9 +1805,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch6-8',
+        action: 'droop',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: 'Bantay looked saddened. "So even when animals are rescued, they may still face difficult conditions."',
-        background: BG.busyStreet,
+        background: BG.poundShelter,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1700,9 +1826,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch6-9',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Lolo Pusa',
         text: '"Unfortunately, yes," Lolo Pusa replied. "Impounding alone does not guarantee that animals will receive proper care. Humane treatment, adequate shelter, food, water, and veterinary attention must also be provided."',
-        background: BG.busyStreet,
+        background: BG.poundShelter,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1719,9 +1847,11 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch6-10',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: 'Muning looked at Bantay. "That\'s why we need solutions that prevent animals from ending up on the streets in the first place, not just ways to remove them after they are already there."',
-        background: BG.busyStreet,
+        background: BG.poundShelter,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1738,6 +1868,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch6-11',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: 'Bantay nodded. "I think I understand now. This isn\'t just about keeping animals off the streets. It\'s about making sure they have a safe and healthy life, while also protecting the people around them."',
         background: BG.busyStreet,
@@ -1757,6 +1889,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch6-12',
+        action: 'nod',
+        ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"Exactly," Muning said. "And thankfully, there are people and organizations already working toward that."',
         background: BG.busyStreet,
@@ -1783,6 +1917,7 @@ export const CHAPTERS: Chapter[] = [
     beats: [
       {
         id: 'ch7-1',
+        action: 'droop',
         speaker: 'Bantay',
         text: 'Bantay watched the limping dog disappear around the corner. He felt a heavy feeling in his chest. "Lolo, is anyone helping them?" he asked. "Or are we the only ones who care?"',
         background: BG.busyStreet,
@@ -1819,6 +1954,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch7-3',
+        action: 'walk',
         text: 'He led them to a barangay hall. On the wall were posters about vaccination, spay and neuter, and responsible pet ownership.',
         background: BG.barangayHall,
         leftCharacter: {
@@ -1872,6 +2008,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch7-6',
+        action: 'perk-up',
         speaker: 'Bantay',
         text: '"Are these things working?" Bantay asked.',
         background: BG.barangayHall,
@@ -1945,6 +2082,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch7-10',
+        action: 'wag',
         speaker: 'Bantay',
         text: 'Bantay wagged his tail. "That sounds like a lot of progress!"',
         background: BG.barangayHall,
@@ -1963,6 +2101,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch7-11',
+        action: 'droop',
         speaker: 'Muning',
         text: 'Muning folded her paws. "It is. But I still sleep under a parked car, Bantay. Why?"',
         background: BG.barangayHall,
@@ -1981,6 +2120,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch7-12',
+        action: 'droop',
         speaker: 'Lolo Pusa',
         text: 'Lolo Pusa sighed. "Because there are still big gaps. The goal is to vaccinate at least 70 percent of dogs, but Central Visayas only reached 15.8 percent as of June 2026. In Davao Region, the vaccine budget covered about 7,000 vials while there were around 120,000 bite cases. Money still goes to treating bites after they happen instead of stopping them before they start."',
         background: BG.barangayHall,
@@ -2035,6 +2175,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch7-15',
+        action: 'nod',
         speaker: 'Lolo Pusa',
         text: '"Exactly," said Lolo Pusa. "This problem is too big for only one kind of help. We need different kinds of minds working together."',
         background: BG.barangayHall,
@@ -2053,6 +2194,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch7-16',
+        action: 'perk-up',
         speaker: 'Bantay',
         text: 'Bantay stood up straight. "Then let\'s call them."',
         background: BG.barangayHall,
@@ -2098,6 +2240,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch8-2',
+        action: 'hop',
         speaker: 'Bantay',
         text: 'Bantay looked around the room, amazed. "Each of you solves a different part of the problem!"',
         background: BG.barangayHall,
@@ -2116,6 +2259,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch8-3',
+        action: 'nod',
         speaker: 'Muning',
         text: 'Muning smiled for the first time that day. "Then if we all work together, maybe it can really change."',
         background: BG.barangayHall,
@@ -2142,24 +2286,29 @@ export const CHAPTERS: Chapter[] = [
     beats: [
       {
         id: 'ch9-1',
+        ambientEffect: 'golden-petals',
         text: 'Weeks turned into months. Little by little, the streets began to change.',
         background: BG.sunsetBetter,
         visualEffect: 'golden-hour',
       },
       {
         id: 'ch9-2',
+        ambientEffect: 'golden-petals',
         text: "Pixel's website listed animals ready for adoption, and people shared it all over social media. Kuwago's school talks made children ask their parents to vaccinate and neuter their pets. Ardilya's reports showed exactly where the money went.",
         background: BG.sunsetBetter,
         visualEffect: 'golden-hour',
       },
       {
         id: 'ch9-3',
+        ambientEffect: 'golden-petals',
         text: "Bida's teams caught, neutered, vaccinated, and returned animals in an organized way. Pagong's small rewards made owners line up for free kapon days, and Agila made sure that the rules were followed, not only written.",
         background: BG.sunsetBetter,
         visualEffect: 'golden-hour',
       },
       {
         id: 'ch9-4',
+        action: 'perk-up',
+        ambientEffect: 'golden-petals',
         speaker: 'Little Girl',
         text: 'One morning, the girl who always played at the park walked up to Muning. "Mommy, can we take her home?" she asked.',
         background: BG.park,
@@ -2179,6 +2328,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch9-5',
+        action: 'hop',
+        ambientEffect: 'golden-petals',
         text: "Muning looked at Bantay, then at the girl. For the first time in a long time, she did not look away. She had a name tag, a vaccine card, and a warm bed waiting for her. Bantay's family adopted her, and she became his neighbor and best friend.",
         background: BG.neighborhoodSunny,
         leftCharacter: {
@@ -2197,6 +2348,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch9-6',
+        action: 'wag',
+        ambientEffect: 'golden-petals',
         speaker: 'Bantay',
         text: '"Welcome home, Muning!" Bantay said, wagging his tail.',
         background: BG.neighborhoodSunny,
@@ -2216,6 +2369,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch9-7',
+        action: 'nod',
+        ambientEffect: 'golden-petals',
         speaker: 'Muning',
         text: '"Thank you, Bantay," she whispered. "For listening."',
         background: BG.neighborhoodSunny,
@@ -2235,6 +2390,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch9-8',
+        ambientEffect: 'golden-petals',
         text: 'Not everyone needed a household, though. Lolo Pusa, who had lived outside all his life, was happy under his old tree. But now he was neutered, vaccinated, and fed every day by a caretaker from a nearby school.',
         background: BG.oldTree,
         rightCharacter: {
@@ -2248,6 +2404,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch9-9',
+        action: 'perk-up',
+        ambientEffect: 'golden-petals',
         text: 'Even the limping dog from before, whom people now called Tagpi, found a home in a shopping area and an office building where the staff gave him food, a safe place to rest, and regular checkups.',
         background: BG.sunsetBetter,
         leftCharacter: {
@@ -2266,6 +2424,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch9-10',
+        action: 'nod',
+        ambientEffect: 'golden-petals',
         speaker: 'Lolo Pusa',
         text: '"You see, little one," Lolo Pusa said, "not every stray needs a family house. Many can still live safely when schools, malls, offices, and subdivisions help take care of them. What matters is that every animal is fed, healthy, and protected."',
         background: BG.sunsetBetter,
@@ -2285,6 +2445,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch9-11',
+        ambientEffect: 'golden-petals',
         text: 'Bantay looked around. The streets were cleaner. There were fewer animals searching through garbage, and children played in parks that were safer.',
         background: BG.sunsetBetter,
         leftCharacter: {
@@ -2303,6 +2464,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch9-12',
+        action: 'perk-up',
+        ambientEffect: 'golden-petals',
         speaker: 'Bantay',
         text: '"It really did take everyone," Bantay said.',
         background: BG.sunsetBetter,
@@ -2322,6 +2485,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch9-13',
+        action: 'nod',
+        ambientEffect: 'golden-petals',
         speaker: 'Muning',
         text: '"Yes," Muning replied. "The government, the groups, the students, the owners, and even the animals themselves."',
         background: BG.sunsetBetter,
@@ -2341,6 +2506,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch9-14',
+        action: 'wag',
+        ambientEffect: 'golden-petals',
         text: 'The sun slowly set over the neighborhood. Two paws that once lived in two different worlds now stood in the same one, a world where every animal had a place and every person did their part.',
         background: BG.sunsetBetter,
         leftCharacter: {

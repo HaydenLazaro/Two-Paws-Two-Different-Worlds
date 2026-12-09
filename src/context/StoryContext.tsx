@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { CHAPTERS } from '../data/chapters';
+import { CHAPTERS, FACT_CARDS } from '../data/chapters';
 import type { Chapter, SceneBeat } from '../types/story';
 
 export type StoryView = 'title' | 'story' | 'ending';
@@ -39,14 +39,16 @@ export interface StoryContextValue extends StoryState {
   resetProgress: () => void;
 }
 
-const STORAGE_KEY = 'gerphis_storyboard_state_v1';
+const STORAGE_KEY = 'gerphis_storyboard_state_v2';
+const ALL_CHAPTER_IDS = CHAPTERS.map((c) => c.id);
+const ALL_FACT_IDS = FACT_CARDS.map((f) => f.id);
 
 const DEFAULT_STATE: StoryState = {
   view: 'title',
   currentChapterId: 1,
   currentBeatIndex: 0,
-  unlockedChapters: [1],
-  collectedFacts: [],
+  unlockedChapters: ALL_CHAPTER_IDS,
+  collectedFacts: ALL_FACT_IDS,
   consultedExperts: [],
   typewriterEnabled: true,
 };
@@ -61,7 +63,9 @@ function loadInitialState(): StoryState {
   }
 
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw =
+      window.localStorage.getItem(STORAGE_KEY) ??
+      window.localStorage.getItem('gerphis_storyboard_state_v1');
     if (!raw) return DEFAULT_STATE;
 
     const parsed = JSON.parse(raw) as Partial<StoryState>;
@@ -85,27 +89,18 @@ function loadInitialState(): StoryState {
         ? Math.min(Math.max(0, parsed.currentBeatIndex), maxBeatIndex)
         : 0;
 
-    const unlockedChapters = Array.isArray(parsed.unlockedChapters)
-      ? Array.from(
-          new Set([
-            1,
-            ...parsed.unlockedChapters.filter(
-              (id): id is number =>
-                typeof id === 'number' && CHAPTERS.some((c) => c.id === id),
-            ),
-          ]),
-        ).sort((a, b) => a - b)
-      : [1];
-
-    const collectedFacts = Array.isArray(parsed.collectedFacts)
-      ? Array.from(
-          new Set(
-            parsed.collectedFacts.filter(
+    // Always keep all 9 chapters and all 7 facts unlocked by default
+    const unlockedChapters = ALL_CHAPTER_IDS;
+    const collectedFacts = Array.from(
+      new Set([
+        ...ALL_FACT_IDS,
+        ...(Array.isArray(parsed.collectedFacts)
+          ? parsed.collectedFacts.filter(
               (id): id is string => typeof id === 'string',
-            ),
-          ),
-        )
-      : [];
+            )
+          : []),
+      ]),
+    );
 
     const consultedExperts = Array.isArray(parsed.consultedExperts)
       ? Array.from(
@@ -155,9 +150,8 @@ export function StoryProvider({ children }: { children: ReactNode }) {
       view: 'story',
       currentChapterId: 1,
       currentBeatIndex: 0,
-      unlockedChapters: prev.unlockedChapters.includes(1)
-        ? prev.unlockedChapters
-        : [1, ...prev.unlockedChapters].sort((a, b) => a - b),
+      unlockedChapters: ALL_CHAPTER_IDS,
+      collectedFacts: Array.from(new Set([...ALL_FACT_IDS, ...prev.collectedFacts])),
     }));
   }, []);
 
@@ -193,16 +187,12 @@ export function StoryProvider({ children }: { children: ReactNode }) {
 
       const nextChapter = CHAPTERS[safeChapterIndex + 1];
       if (nextChapter) {
-        const unlockedChapters = prev.unlockedChapters.includes(nextChapter.id)
-          ? prev.unlockedChapters
-          : [...prev.unlockedChapters, nextChapter.id].sort((a, b) => a - b);
-
         return {
           ...prev,
           view: 'story',
           currentChapterId: nextChapter.id,
           currentBeatIndex: 0,
-          unlockedChapters,
+          unlockedChapters: ALL_CHAPTER_IDS,
         };
       }
 
@@ -259,9 +249,7 @@ export function StoryProvider({ children }: { children: ReactNode }) {
       view: 'story',
       currentChapterId: target.id,
       currentBeatIndex: 0,
-      unlockedChapters: prev.unlockedChapters.includes(target.id)
-        ? prev.unlockedChapters
-        : [...prev.unlockedChapters, target.id].sort((a, b) => a - b),
+      unlockedChapters: ALL_CHAPTER_IDS,
     }));
   }, []);
 
@@ -295,13 +283,15 @@ export function StoryProvider({ children }: { children: ReactNode }) {
   const unlockAllChapters = useCallback(() => {
     setState((prev) => ({
       ...prev,
-      unlockedChapters: CHAPTERS.map((c) => c.id),
+      unlockedChapters: ALL_CHAPTER_IDS,
+      collectedFacts: ALL_FACT_IDS,
     }));
   }, []);
 
   const resetProgress = useCallback(() => {
     try {
       window.localStorage.removeItem(STORAGE_KEY);
+      window.localStorage.removeItem('gerphis_storyboard_state_v1');
     } catch {
       // Ignore storage errors
     }
@@ -315,8 +305,6 @@ export function StoryProvider({ children }: { children: ReactNode }) {
     const hasSavedProgress =
       state.currentChapterId > 1 ||
       state.currentBeatIndex > 0 ||
-      state.unlockedChapters.length > 1 ||
-      state.collectedFacts.length > 0 ||
       state.consultedExperts.length > 0;
 
     return {

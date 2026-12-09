@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, Newspaper, X } from 'lucide-react';
+import { Newspaper, X } from 'lucide-react';
 import { useStory } from '../context/StoryContext';
 
 export interface HistoricalArtifactModalProps {
@@ -73,7 +73,7 @@ export function HistoricalArtifactModal({
                 <Newspaper className="h-3.5 w-3.5" />
                 <span>Philippine Archival Clipping</span>
               </div>
-              <p className="mt-1 font-serif text-xl font-black tracking-wide text-ink uppercase sm:text-2xl">
+              <p className="mt-1 font-display text-xl font-bold tracking-[0.08em] text-ink uppercase sm:text-2xl">
                 The Manila Public Health Gazette
               </p>
               <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-sepia/40 pt-1.5 text-[11px] text-sepia">
@@ -87,7 +87,7 @@ export function HistoricalArtifactModal({
             <div className="mt-5 text-center">
               <h2
                 id="artifact-title"
-                className="font-serif text-xl leading-tight font-bold text-ink sm:text-2xl"
+                className="font-display text-xl leading-tight font-bold tracking-[0.06em] text-ink sm:text-2xl"
               >
                 Act No. 2461 Enacted to Curb Rabies Outbreaks
               </h2>
@@ -98,7 +98,7 @@ export function HistoricalArtifactModal({
 
             {/* Newspaper Columns */}
             <div className="mt-5 grid gap-4 border-y border-sepia/35 py-4 text-xs leading-relaxed text-ink/90 sm:grid-cols-2 sm:text-[13px]">
-              <p className="first-letter:float-left first-letter:mr-2 first-letter:font-serif first-letter:text-3xl first-letter:leading-none first-letter:font-bold first-letter:text-sepia">
+              <p className="first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-3xl first-letter:leading-none first-letter:font-bold first-letter:text-sepia">
                 During the American colonial administration, the Philippine
                 Legislature passed Act No. 2461 on February 4, 1915, marking a
                 formal legal step in regulating roaming dogs and containing
@@ -119,7 +119,7 @@ export function HistoricalArtifactModal({
               </p>
               <div className="mt-3 grid gap-3 sm:grid-cols-3">
                 <div className="rounded border border-sepia/25 bg-[#F7EEDB] p-2.5 text-center">
-                  <p className="font-serif text-lg font-bold text-sepia">
+                  <p className="font-display text-lg font-bold tracking-[0.04em] text-sepia">
                     Feb 4, 1915
                   </p>
                   <p className="mt-0.5 text-[11px] text-ink/80">
@@ -127,7 +127,7 @@ export function HistoricalArtifactModal({
                   </p>
                 </div>
                 <div className="rounded border border-sepia/25 bg-[#F7EEDB] p-2.5 text-center">
-                  <p className="font-serif text-lg font-bold text-sepia">
+                  <p className="font-display text-lg font-bold tracking-[0.04em] text-sepia">
                     Up to ₱200
                   </p>
                   <p className="mt-0.5 text-[11px] text-ink/80">
@@ -135,7 +135,7 @@ export function HistoricalArtifactModal({
                   </p>
                 </div>
                 <div className="rounded border border-sepia/25 bg-[#F7EEDB] p-2.5 text-center">
-                  <p className="font-serif text-lg font-bold text-sepia">
+                  <p className="font-display text-lg font-bold tracking-[0.04em] text-sepia">
                     Up to 6 Mos.
                   </p>
                   <p className="mt-0.5 text-[11px] text-ink/80">
@@ -152,16 +152,11 @@ export function HistoricalArtifactModal({
             </div>
 
             {/* Footer */}
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-1">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-teal-slate">
-                <CheckCircle2 className="h-4 w-4" />
-                <span>Saved to Field Notebook</span>
-              </span>
-
+            <div className="mt-5 flex justify-end pt-1">
               <button
                 type="button"
                 onClick={onClose}
-                className="cursor-pointer rounded-lg border border-sepia bg-sepia px-4 py-1.5 font-sans text-xs font-semibold text-parchment transition-colors hover:bg-ink hover:border-ink"
+                className="cursor-pointer rounded-lg border border-sepia bg-sepia px-4 py-1.5 font-ui text-xs font-bold text-parchment transition-colors hover:bg-ink hover:border-ink"
               >
                 Return to Story
               </button>

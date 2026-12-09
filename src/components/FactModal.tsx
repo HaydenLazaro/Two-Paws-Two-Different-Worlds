@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookMarked, CheckCircle2, Lightbulb, X } from 'lucide-react';
+import { BookMarked, Lightbulb, X } from 'lucide-react';
 import { useStory } from '../context/StoryContext';
 import { FACT_CARDS } from '../data/chapters';
 
@@ -57,10 +57,10 @@ export function FactModal({ factId, onClose }: FactModalProps) {
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-marigold text-ink">
                   <Lightbulb className="h-4 w-4" />
                 </span>
-                <span className="font-serif text-sm font-bold tracking-wide text-ink">
+                <span className="font-ui text-sm font-bold tracking-wide text-ink">
                   Did You Know?
                 </span>
-                <span className="rounded-full bg-ink/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-sepia">
+                <span className="rounded-full bg-ink/10 px-2.5 py-0.5 font-ui text-[11px] font-bold text-sepia">
                   Ch. {fact.chapter}
                 </span>
               </div>
@@ -78,19 +78,19 @@ export function FactModal({ factId, onClose }: FactModalProps) {
             {/* Body */}
             <div className="p-6">
               <div className="rounded-xl border border-marigold/50 bg-marigold/10 px-4 py-3 text-center">
-                <p className="font-serif text-2xl font-bold text-ink sm:text-3xl">
+                <p className="font-display text-2xl font-bold tracking-[0.05em] text-ink sm:text-3xl">
                   {fact.stat}
                 </p>
               </div>
 
               <h3
                 id="fact-modal-title"
-                className="mt-4 font-serif text-lg font-bold text-ink sm:text-xl"
+                className="mt-4 font-display text-lg font-bold tracking-[0.06em] text-ink sm:text-xl"
               >
                 {fact.title}
               </h3>
 
-              <p className="mt-2.5 text-sm leading-relaxed text-ink/85 sm:text-[15px]">
+              <p className="mt-2.5 font-body text-sm leading-relaxed text-[#2B241F] sm:text-[15px]">
                 {fact.body}
               </p>
 
@@ -101,12 +101,7 @@ export function FactModal({ factId, onClose }: FactModalProps) {
               </div>
 
               {/* Footer */}
-              <div className="mt-5 flex items-center justify-between border-t border-ink/10 pt-4">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-slate">
-                  <CheckCircle2 className="h-4 w-4" />
-                  <span>Saved to Field Notebook</span>
-                </span>
-
+              <div className="mt-5 flex justify-end border-t border-ink/10 pt-4">
                 <button
                   type="button"
                   onClick={onClose}

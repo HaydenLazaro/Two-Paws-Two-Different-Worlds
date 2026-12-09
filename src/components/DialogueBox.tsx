@@ -15,7 +15,6 @@ export interface DialogueBoxProps {
   canGoBack: boolean;
   isLastBeatOfStory: boolean;
   typewriterEnabled: boolean;
-  isFactCollected?: boolean;
   isKeyboardDisabled?: boolean;
   onNext: () => void;
   onPrev: () => void;
@@ -32,7 +31,6 @@ export function DialogueBox({
   canGoBack,
   isLastBeatOfStory,
   typewriterEnabled,
-  isFactCollected = false,
   isKeyboardDisabled = false,
   onNext,
   onPrev,
@@ -128,7 +126,7 @@ export function DialogueBox({
     };
 
   return (
-    <div className="absolute inset-x-3 bottom-3 z-20 sm:inset-x-6 sm:bottom-5">
+    <div className="absolute inset-x-4 bottom-4 z-30 md:inset-x-auto md:left-1/2 md:w-[min(920px,92vw)] md:-translate-x-1/2">
       <motion.div
         key={beat.id}
         initial={{ opacity: 0.85, y: 6 }}
@@ -147,7 +145,7 @@ export function DialogueBox({
         {/* Speaker Nameplate Pill */}
         {beat.speaker && (
           <div className="absolute -top-4 left-5 flex items-center gap-2 rounded-full border-2 border-ink bg-teal-slate px-4 py-1 shadow-sm sm:left-7">
-            <span className="font-serif text-xs font-bold tracking-wide text-parchment sm:text-sm">
+            <span className="font-ui text-xs font-bold tracking-wide text-parchment sm:text-sm">
               {beat.speaker}
             </span>
           </div>
@@ -177,26 +175,16 @@ export function DialogueBox({
               <motion.button
                 type="button"
                 onClick={stopAndRun(() => onOpenFact?.(beat.factId!))}
-                animate={isFactCollected ? undefined : { scale: [1, 1.05, 1] }}
-                transition={
-                  isFactCollected
-                    ? undefined
-                    : {
-                        duration: 2,
-                        repeat: Infinity,
-                        ease: 'easeInOut',
-                      }
-                }
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-ink px-3.5 py-1 text-xs font-bold shadow-md transition-all hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-ink ${
-                  isFactCollected
-                    ? 'bg-parchment text-sepia'
-                    : 'bg-marigold text-ink'
-                }`}
+                animate={{ scale: [1, 1.04, 1] }}
+                transition={{
+                  duration: 2.2,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-ink bg-marigold px-3.5 py-1 text-xs font-bold text-ink shadow-md transition-all hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-ink"
               >
                 <Lightbulb className="h-3.5 w-3.5" />
-                <span>
-                  {isFactCollected ? 'Did You Know? (Saved)' : 'Did You Know?'}
-                </span>
+                <span>Did You Know?</span>
               </motion.button>
             )}
           </div>
@@ -204,8 +192,8 @@ export function DialogueBox({
 
         {/* Dialogue / Narration Body */}
         <p
-          className={`min-h-[3.75rem] text-sm leading-relaxed text-ink sm:min-h-[4.25rem] sm:text-base sm:leading-relaxed md:text-[1.0625rem] ${
-            beat.speaker ? 'font-normal' : 'italic text-ink/90'
+          className={`min-h-[3.75rem] font-body text-sm leading-relaxed text-[#2B241F] sm:min-h-[4.25rem] sm:text-base sm:leading-relaxed md:text-[1.075rem] ${
+            beat.speaker ? 'font-normal' : 'italic text-[#2B241F]/90'
           }`}
         >
           {displayedText}
@@ -218,8 +206,8 @@ export function DialogueBox({
         </p>
 
         {/* Bottom Controls Bar */}
-        <div className="mt-3 flex items-center justify-between border-t border-ink/10 pt-2.5 text-xs text-ink/65">
-          <div className="flex items-center gap-2 font-mono text-[11px]">
+        <div className="mt-3 flex items-center justify-between border-t border-ink/10 pt-2.5 font-ui text-xs text-ink/65">
+          <div className="flex items-center gap-2 text-[11px]">
             <span>
               {beatIndex + 1} / {totalBeats}
             </span>

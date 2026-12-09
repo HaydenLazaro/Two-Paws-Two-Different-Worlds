@@ -9,6 +9,7 @@ import { FieldNotebookDrawer } from './components/FieldNotebookDrawer';
 import { HistoricalArtifactModal } from './components/HistoricalArtifactModal';
 import { StageViewport } from './components/StageViewport';
 import { TitleScreen } from './components/TitleScreen';
+import { AudioProvider } from './context/AudioContext';
 import { StoryProvider, useStory } from './context/StoryContext';
 
 function StoryboardShell() {
@@ -49,7 +50,7 @@ function StoryboardShell() {
     shownChapterBannerId !== null;
 
   return (
-    <div className="min-h-screen w-full bg-parchment text-ink">
+    <div className="relative h-dvh w-screen overflow-hidden bg-ink text-ink">
       <AnimatePresence mode="wait">
         {view === 'title' && (
           <motion.div
@@ -107,14 +108,14 @@ function StoryboardShell() {
                     transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                     className="w-full max-w-lg rounded-3xl border-2 border-ink bg-parchment/95 px-8 py-7 text-center shadow-2xl"
                   >
-                    <div className="mx-auto inline-flex items-center gap-2 rounded-full bg-teal-slate px-3.5 py-1 font-mono text-xs font-bold tracking-wider text-parchment uppercase">
+                    <div className="mx-auto inline-flex items-center gap-2 rounded-full bg-teal-slate px-3.5 py-1 font-ui text-xs font-bold tracking-wider text-parchment uppercase">
                       <BookOpen className="h-3.5 w-3.5" />
                       <span>Chapter {currentChapter.id} of 9</span>
                     </div>
-                    <h2 className="mt-4 font-serif text-2xl font-black text-ink sm:text-3xl">
+                    <h2 className="mt-4 font-display text-2xl font-bold tracking-[0.06em] text-ink sm:text-3xl sm:tracking-[0.1em]">
                       {currentChapter.title}
                     </h2>
-                    <p className="mt-2 text-sm text-ink/75">
+                    <p className="mt-2 font-body text-sm italic text-[#2B241F]/80">
                       {currentChapter.subtitle}
                     </p>
                   </motion.div>
@@ -166,7 +167,9 @@ function StoryboardShell() {
 export default function App() {
   return (
     <StoryProvider>
-      <StoryboardShell />
+      <AudioProvider>
+        <StoryboardShell />
+      </AudioProvider>
     </StoryProvider>
   );
 }

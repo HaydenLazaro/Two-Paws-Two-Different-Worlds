@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookMarked, BookOpen, CheckCircle2, Lock, X } from 'lucide-react';
-import { useStory } from '../context/StoryContext';
+import { BookMarked, BookOpen, X } from 'lucide-react';
 import { FACT_CARDS } from '../data/chapters';
 
 export interface FieldNotebookDrawerProps {
@@ -13,13 +12,6 @@ export function FieldNotebookDrawer({
   isOpen,
   onClose,
 }: FieldNotebookDrawerProps) {
-  const { collectedFacts } = useStory();
-  const totalFacts = FACT_CARDS.length;
-  const collectedCount = FACT_CARDS.filter((card) =>
-    collectedFacts.includes(card.id),
-  ).length;
-  const progressPercent = Math.round((collectedCount / totalFacts) * 100);
-
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -66,12 +58,12 @@ export function FieldNotebookDrawer({
                   <div>
                     <h2
                       id="notebook-drawer-title"
-                      className="font-serif text-lg font-bold text-ink"
+                      className="font-display text-lg font-bold tracking-[0.06em] text-ink"
                     >
                       Field Notebook
                     </h2>
                     <p className="text-xs text-ink/65">
-                      {collectedCount} of {totalFacts} facts &amp; citations collected
+                      Historical records, public health data &amp; citations
                     </p>
                   </div>
                 </div>
@@ -85,81 +77,39 @@ export function FieldNotebookDrawer({
                   <X className="h-4.5 w-4.5" />
                 </button>
               </div>
-
-              {/* Progress Bar */}
-              <div className="mt-3.5 h-2 w-full overflow-hidden rounded-full bg-ink/10">
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: `${progressPercent}%` }}
-                  transition={{ duration: 0.4, ease: 'easeOut' }}
-                  className="h-full rounded-full bg-teal-slate"
-                />
-              </div>
             </div>
 
-            {/* Fact Cards List */}
+            {/* Always-Open Reference Guide */}
             <div className="flex-1 space-y-3 overflow-y-auto p-5">
-              {FACT_CARDS.map((card) => {
-                const isCollected = collectedFacts.includes(card.id);
+              {FACT_CARDS.map((card) => (
+                <article
+                  key={card.id}
+                  className="rounded-xl border border-ink/20 bg-white/85 p-4 shadow-xs"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-marigold/25 px-2.5 py-0.5 font-ui text-[11px] font-bold text-sepia">
+                      Chapter {card.chapter}
+                    </span>
+                  </div>
 
-                if (!isCollected) {
-                  return (
-                    <div
-                      key={card.id}
-                      className="rounded-xl border border-dashed border-ink/25 bg-[#F2E9D8]/70 p-4 text-ink/55"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="rounded-full bg-ink/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold">
-                          Chapter {card.chapter}
-                        </span>
-                        <Lock className="h-4 w-4 text-ink/40" />
-                      </div>
-                      <p className="mt-2.5 font-serif text-sm font-semibold text-ink/60">
-                        Undiscovered Research Note
-                      </p>
-                      <p className="mt-1 text-xs italic text-ink/50">
-                        Keep reading to unlock this &ldquo;Did You Know?&rdquo; fact card.
-                      </p>
-                    </div>
-                  );
-                }
+                  <h3 className="mt-2.5 font-display text-base font-bold tracking-[0.05em] text-ink">
+                    {card.title}
+                  </h3>
 
-                return (
-                  <article
-                    key={card.id}
-                    className="rounded-xl border border-ink/20 bg-white/80 p-4 shadow-xs"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-full bg-marigold/25 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-sepia">
-                        Chapter {card.chapter}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-slate">
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        Collected
-                      </span>
-                    </div>
+                  <p className="mt-1 font-display text-sm font-bold tracking-[0.04em] text-teal-slate">
+                    {card.stat}
+                  </p>
 
-                    <div className="mt-2.5 flex items-baseline justify-between gap-2">
-                      <h3 className="font-serif text-base font-bold text-ink">
-                        {card.title}
-                      </h3>
-                    </div>
+                  <p className="mt-2 font-body text-xs leading-relaxed text-[#2B241F]">
+                    {card.body}
+                  </p>
 
-                    <p className="mt-1 font-serif text-sm font-bold text-teal-slate">
-                      {card.stat}
-                    </p>
-
-                    <p className="mt-2 text-xs leading-relaxed text-ink/85">
-                      {card.body}
-                    </p>
-
-                    <div className="mt-3 flex items-start gap-1.5 border-t border-ink/10 pt-2.5 font-mono text-[11px] text-sepia">
-                      <BookMarked className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                      <span>{card.source}</span>
-                    </div>
-                  </article>
-                );
-              })}
+                  <div className="mt-3 flex items-start gap-1.5 border-t border-ink/10 pt-2.5 font-mono text-[11px] text-sepia">
+                    <BookMarked className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                    <span>{card.source}</span>
+                  </div>
+                </article>
+              ))}
             </div>
           </motion.aside>
         </motion.div>

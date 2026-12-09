@@ -3,21 +3,29 @@
 @theme {
   --color-parchment: #FDF8F0;
   --color-ink: #231F20;
+  --color-sepia-ink: #2B241F;
   --color-marigold: #E89D2C;
   --color-teal-slate: #2A6F72;
   --color-sepia: #704214;
 
-  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: 'Shippori Mincho', 'Lora', Georgia, 'Times New Roman', serif;
+  --font-body: 'Lora', Georgia, Cambria, 'Times New Roman', serif;
+  --font-ui: 'Zen Maru Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Courier Prime', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
   html,
-  body {
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
     background-color: var(--color-parchment);
     color: var(--color-ink);
-    font-family: var(--font-sans);
+    font-family: var(--font-ui);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -26,6 +34,6 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
   }
 }

@@ -42,7 +42,7 @@ export function SmartImage({
             <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-sepia/10 text-sepia">
               <BookImage className="h-5 w-5" />
             </div>
-            <p className="font-serif text-base font-semibold text-ink">
+            <p className="font-display text-base font-semibold tracking-[0.04em] text-ink">
               {alt}
             </p>
             <p className="mt-1 font-mono text-xs text-sepia/80 break-all">
@@ -63,7 +63,7 @@ export function SmartImage({
           <div className="mb-2.5 flex h-12 w-12 items-center justify-center rounded-full bg-teal-slate/15 text-teal-slate">
             <UserRound className="h-6 w-6" />
           </div>
-          <p className="font-serif text-sm font-semibold text-ink sm:text-base">
+          <p className="font-display text-sm font-semibold tracking-[0.04em] text-ink sm:text-base">
             {alt}
           </p>
           <p className="mt-1.5 font-mono text-[11px] leading-snug text-sepia/85 break-all">
@@ -80,7 +80,7 @@ export function SmartImage({
         className={`flex h-full w-full flex-col items-center justify-center rounded-xl border border-dashed border-sepia/40 bg-parchment/90 p-4 text-center ${placeholderClassName}`}
       >
         <BookImage className="mb-2 h-5 w-5 text-sepia/70" />
-        <p className="font-serif text-sm font-medium text-ink">{alt}</p>
+        <p className="font-display text-sm font-medium tracking-[0.04em] text-ink">{alt}</p>
         <p className="mt-1 font-mono text-[11px] text-sepia/80 break-all">
           Missing: {cleanPath}
         </p>

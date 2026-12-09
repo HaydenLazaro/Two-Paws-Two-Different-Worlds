@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useStory } from '../context/StoryContext';
 import { REFERENCES } from '../data/references';
+import { AudioControl } from './AudioControl';
 import { SmartImage } from './SmartImage';
 
 export interface TitleScreenProps {
@@ -40,7 +41,7 @@ export function TitleScreen({ onOpenChapterMap }: TitleScreenProps) {
   }, [showCredits]);
 
   return (
-    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-parchment px-4 py-10">
+    <div className="relative flex h-dvh w-screen items-center justify-center overflow-hidden bg-parchment px-4 py-6">
       {/* Full-Viewport Background Cover */}
       <div className="absolute inset-0 z-0">
         <SmartImage
@@ -56,6 +57,11 @@ export function TitleScreen({ onOpenChapterMap }: TitleScreenProps) {
         />
       </div>
 
+      {/* Top-Right Soundtrack Control */}
+      <div className="absolute top-4 right-4 z-30 sm:top-6 sm:right-6">
+        <AudioControl align="right" />
+      </div>
+
       {/* Main Cover Card */}
       <motion.main
         initial={{ opacity: 0, y: 18, scale: 0.98 }}
@@ -64,19 +70,19 @@ export function TitleScreen({ onOpenChapterMap }: TitleScreenProps) {
         className="relative z-10 w-full max-w-2xl rounded-3xl border-2 border-ink/80 bg-parchment/92 p-7 text-center shadow-[0_28px_72px_-16px_rgba(35,31,32,0.45)] backdrop-blur-md sm:p-11"
       >
         {/* Top Emblem Pill */}
-        <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-sepia/30 bg-marigold/20 px-4 py-1.5 font-mono text-xs font-semibold tracking-wider text-sepia uppercase">
+        <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-sepia/30 bg-marigold/20 px-4 py-1.5 font-ui text-xs font-bold tracking-wider text-sepia uppercase">
           <PawPrint className="h-3.5 w-3.5" />
           <span>9-Chapter Interactive Storybook</span>
         </div>
 
         {/* Title */}
-        <h1 className="mt-5 font-serif text-4xl leading-[1.1] font-black tracking-tight text-ink sm:text-5xl md:text-[3.25rem]">
+        <h1 className="mt-5 font-display text-3xl leading-[1.2] font-bold tracking-[0.06em] text-ink sm:text-5xl sm:tracking-[0.08em] md:text-[3.1rem] md:tracking-[0.1em]">
           Two Paws,
           <span className="block text-teal-slate">Two Different Worlds</span>
         </h1>
 
         {/* Subtitle */}
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed font-medium text-ink/80 sm:text-base">
+        <p className="mx-auto mt-4 max-w-xl font-body text-sm leading-relaxed font-medium text-[#2B241F]/85 sm:text-base">
           An Interactive GERPHIS Storyboard on Stray Animals, Public Health, and
           Urban Sanitation
         </p>
@@ -144,7 +150,7 @@ export function TitleScreen({ onOpenChapterMap }: TitleScreenProps) {
         </div>
 
         {/* Keyboard Tip */}
-        <p className="mt-6 font-mono text-[11px] text-ink/55">
+        <p className="mt-6 font-ui text-xs text-ink/60">
           Tip: Use Space, Enter, or Arrow keys to read through each chapter.
         </p>
       </motion.main>
@@ -177,7 +183,7 @@ export function TitleScreen({ onOpenChapterMap }: TitleScreenProps) {
                   <BookMarked className="h-5 w-5 text-teal-slate" />
                   <h2
                     id="credits-modal-title"
-                    className="font-serif text-lg font-bold text-ink"
+                    className="font-display text-lg font-bold tracking-[0.06em] text-ink"
                   >
                     Sources &amp; Credits
                   </h2>
@@ -194,10 +200,10 @@ export function TitleScreen({ onOpenChapterMap }: TitleScreenProps) {
 
               <div className="flex-1 space-y-5 overflow-y-auto p-6 text-left">
                 <div>
-                  <h3 className="font-serif text-base font-bold text-ink">
+                  <h3 className="font-display text-base font-bold tracking-[0.06em] text-ink">
                     About This Interactive Storyboard
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink/80">
+                  <p className="mt-1.5 font-body text-sm leading-relaxed text-[#2B241F]/85">
                     <em>Two Paws, Two Different Worlds</em> is a 9-chapter
                     GERPHIS (Readings in Philippine History) interactive
                     storybook exploring the historical roots, public health
@@ -208,7 +214,7 @@ export function TitleScreen({ onOpenChapterMap }: TitleScreenProps) {
                 </div>
 
                 <div>
-                  <h3 className="font-serif text-base font-bold text-ink">
+                  <h3 className="font-display text-base font-bold tracking-[0.06em] text-ink">
                     Historical &amp; Research References
                   </h3>
                   <ul className="mt-2.5 space-y-2.5">

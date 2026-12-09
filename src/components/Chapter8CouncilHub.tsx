@@ -18,8 +18,7 @@ export interface Chapter8CouncilHubProps {
 }
 
 export function Chapter8CouncilHub({ onOpenFact }: Chapter8CouncilHubProps) {
-  const { consultedExperts, consultExpert, nextBeat, collectFact, collectedFacts } =
-    useStory();
+  const { consultedExperts, consultExpert, nextBeat, collectFact } = useStory();
   const [selectedExpert, setSelectedExpert] = useState<ExpertProfile | null>(
     null,
   );
@@ -30,7 +29,6 @@ export function Chapter8CouncilHub({ onOpenFact }: Chapter8CouncilHubProps) {
   ).length;
   const allConsulted = consultedCount === totalExperts;
   const progressPercent = Math.round((consultedCount / totalExperts) * 100);
-  const isSmartFactCollected = collectedFacts.includes('smart-shelters-2025');
 
   const handleSelectExpert = (expert: ExpertProfile) => {
     consultExpert(expert.id);
@@ -50,13 +48,13 @@ export function Chapter8CouncilHub({ onOpenFact }: Chapter8CouncilHubProps) {
           <div>
             <div className="flex items-center gap-2">
               <Users className="h-4 w-4 text-teal-slate" />
-              <h2 className="font-serif text-base font-bold text-ink sm:text-lg">
+              <h2 className="font-display text-base font-bold tracking-[0.06em] text-ink sm:text-lg">
                 Barangay Hall Council: Different Minds, One Goal
               </h2>
             </div>
-            <p className="mt-0.5 text-xs text-ink/75 sm:text-sm">
+            <p className="mt-0.5 font-body text-xs text-[#2B241F]/80 sm:text-sm">
               Word spread fast. By evening, six new friends arrived at the
-              barangay hall, each one carrying a different skill. Click each
+              barangay hall, each one carrying a different skill. Click any
               specialist to hear their plan.
             </p>
           </div>
@@ -66,17 +64,13 @@ export function Chapter8CouncilHub({ onOpenFact }: Chapter8CouncilHubProps) {
               <button
                 type="button"
                 onClick={handleOpenSmartFact}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-ink px-3 py-1 text-[11px] font-bold transition-colors ${
-                  isSmartFactCollected
-                    ? 'bg-parchment text-sepia hover:bg-marigold/20'
-                    : 'bg-marigold text-ink hover:brightness-105'
-                }`}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-ink bg-marigold px-3 py-1 text-[11px] font-bold text-ink transition-colors hover:brightness-105"
               >
                 <Lightbulb className="h-3.5 w-3.5" />
                 <span>Did You Know?</span>
               </button>
             )}
-            <span className="rounded-full bg-teal-slate/15 px-3 py-1 font-mono text-xs font-bold text-teal-slate">
+            <span className="rounded-full bg-teal-slate/15 px-3 py-1 font-ui text-xs font-bold text-teal-slate">
               {consultedCount}/{totalExperts} Disciplines Consulted
             </span>
           </div>
@@ -103,12 +97,12 @@ export function Chapter8CouncilHub({ onOpenFact }: Chapter8CouncilHubProps) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.24 }}
-              className="flex h-full flex-col justify-between rounded-2xl border-2 border-ink bg-parchment/95 p-4 shadow-lg backdrop-blur-md sm:p-5"
+              className="flex min-h-full flex-col justify-between rounded-2xl border-2 border-ink bg-parchment/95 p-4 shadow-lg backdrop-blur-md sm:p-6"
             >
-              <div className="grid gap-4 sm:grid-cols-[150px_1fr] md:grid-cols-[180px_1fr]">
+              <div className="grid gap-4 sm:grid-cols-[160px_1fr] md:grid-cols-[200px_1fr]">
                 {/* Portrait */}
                 <div className="flex flex-col items-center">
-                  <div className="h-32 w-32 overflow-hidden rounded-2xl border-2 border-teal-slate/40 bg-[#F3E9D6] p-1.5 sm:h-40 sm:w-40">
+                  <div className="h-36 w-36 overflow-hidden rounded-2xl border-2 border-teal-slate/40 bg-[#F3E9D6] p-1.5 sm:h-44 sm:w-44">
                     <SmartImage
                       src={selectedExpert.image}
                       alt={`${selectedExpert.name} — ${selectedExpert.discipline}`}
@@ -125,24 +119,24 @@ export function Chapter8CouncilHub({ onOpenFact }: Chapter8CouncilHubProps) {
                 {/* Speech & Takeaway */}
                 <div className="flex flex-col justify-center">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-serif text-lg font-bold text-ink sm:text-xl">
+                    <h3 className="font-display text-lg font-bold tracking-[0.06em] text-ink sm:text-xl">
                       {selectedExpert.name}
                     </h3>
-                    <span className="rounded-full border border-teal-slate/30 bg-teal-slate/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-teal-slate">
+                    <span className="rounded-full border border-teal-slate/30 bg-teal-slate/10 px-2.5 py-0.5 font-ui text-[11px] font-bold text-teal-slate">
                       {selectedExpert.discipline}
                     </span>
                   </div>
 
-                  <blockquote className="mt-2.5 text-xs leading-relaxed text-ink/90 sm:text-sm sm:leading-relaxed">
+                  <blockquote className="mt-2.5 font-body text-xs leading-relaxed text-[#2B241F] sm:text-sm sm:leading-relaxed">
                     &ldquo;{selectedExpert.speech}&rdquo;
                   </blockquote>
 
                   <div className="mt-3 rounded-xl border border-marigold/60 bg-marigold/15 px-3.5 py-2.5">
-                    <p className="flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-wide text-sepia uppercase">
+                    <p className="flex items-center gap-1.5 font-ui text-[11px] font-bold tracking-wide text-sepia uppercase">
                       <Sparkles className="h-3.5 w-3.5" />
                       Key Takeaway
                     </p>
-                    <p className="mt-1 text-xs font-medium text-ink">
+                    <p className="mt-1 font-body text-xs font-medium text-[#2B241F]">
                       {selectedExpert.keyTakeaway}
                     </p>
                   </div>
@@ -159,16 +153,14 @@ export function Chapter8CouncilHub({ onOpenFact }: Chapter8CouncilHubProps) {
                   <span>Back to All 6 Specialists</span>
                 </button>
 
-                {allConsulted && (
-                  <button
-                    type="button"
-                    onClick={nextBeat}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border-2 border-ink bg-marigold px-4 py-1.5 text-xs font-bold text-ink shadow-sm transition-transform hover:scale-[1.02]"
-                  >
-                    <span>Unite the Community</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={nextBeat}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border-2 border-ink bg-marigold px-4 py-1.5 text-xs font-bold text-ink shadow-sm transition-transform hover:scale-[1.02]"
+                >
+                  <span>Continue to Chapter 9</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
               </div>
             </motion.div>
           ) : (
@@ -178,7 +170,7 @@ export function Chapter8CouncilHub({ onOpenFact }: Chapter8CouncilHubProps) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3"
+              className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4"
             >
               {EXPERT_PROFILES.map((expert) => {
                 const isConsulted = consultedExperts.includes(expert.id);
@@ -190,23 +182,22 @@ export function Chapter8CouncilHub({ onOpenFact }: Chapter8CouncilHubProps) {
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => handleSelectExpert(expert)}
-                    className={`group relative flex cursor-pointer flex-col items-center rounded-2xl border-2 p-2.5 text-center shadow-md backdrop-blur-md transition-colors sm:p-3 ${
+                    className={`group relative flex cursor-pointer flex-col items-center rounded-2xl border-2 p-3 text-center shadow-md backdrop-blur-md transition-colors sm:p-4 ${
                       isConsulted
                         ? 'border-teal-slate bg-parchment/95'
                         : 'border-ink/70 bg-parchment/90 hover:border-marigold hover:bg-parchment'
                     }`}
                   >
-                    {/* Teal Checkmark Badge */}
                     {isConsulted && (
                       <span
                         title="Consulted"
-                        className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-teal-slate text-parchment shadow-xs"
+                        className="absolute top-2.5 right-2.5 flex h-6 w-6 items-center justify-center rounded-full bg-teal-slate text-parchment shadow-xs"
                       >
                         <Check className="h-3.5 w-3.5 stroke-[3]" />
                       </span>
                     )}
 
-                    <div className="h-16 w-16 overflow-hidden rounded-xl border border-ink/15 bg-[#F4ECDC] p-1 sm:h-20 sm:w-20">
+                    <div className="h-20 w-20 overflow-hidden rounded-xl border border-ink/15 bg-[#F4ECDC] p-1 sm:h-24 sm:w-24">
                       <SmartImage
                         src={expert.image}
                         alt={`${expert.name} — ${expert.discipline}`}
@@ -215,10 +206,10 @@ export function Chapter8CouncilHub({ onOpenFact }: Chapter8CouncilHubProps) {
                       />
                     </div>
 
-                    <p className="mt-2 font-serif text-xs font-bold text-ink sm:text-sm">
+                    <p className="mt-2 font-display text-xs font-bold tracking-[0.04em] text-ink sm:text-sm">
                       {expert.name}
                     </p>
-                    <p className="mt-0.5 line-clamp-1 font-mono text-[10px] font-medium text-teal-slate sm:text-[11px]">
+                    <p className="mt-0.5 line-clamp-1 font-ui text-[10px] font-bold text-teal-slate sm:text-[11px]">
                       {expert.discipline}
                     </p>
                   </motion.button>
@@ -229,26 +220,21 @@ export function Chapter8CouncilHub({ onOpenFact }: Chapter8CouncilHubProps) {
         </AnimatePresence>
       </div>
 
-      {/* Bottom Action Bar */}
+      {/* Bottom Action Bar — Always Enabled */}
       {!selectedExpert && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-ink/80 bg-parchment/95 px-4 py-2.5 shadow-md backdrop-blur-md">
           <p className="text-xs font-medium text-ink/75">
             {allConsulted
               ? 'All six perspectives heard! Ready to unite the community.'
-              : `Consult all ${totalExperts} specialists to unlock the next chapter.`}
+              : 'Explore any specialist above, or continue whenever you are ready.'}
           </p>
 
           <button
             type="button"
-            disabled={!allConsulted}
             onClick={nextBeat}
-            className={`inline-flex items-center gap-2 rounded-xl border-2 px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
-              allConsulted
-                ? 'cursor-pointer border-ink bg-marigold text-ink shadow-md hover:brightness-105'
-                : 'cursor-not-allowed border-ink/20 bg-ink/10 text-ink/45'
-            }`}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border-2 border-ink bg-marigold px-4 py-2 text-xs font-bold text-ink shadow-md transition-all hover:brightness-105 sm:text-sm"
           >
-            <span>Unite the Community &rarr; Continue</span>
+            <span>Continue to Chapter 9 &rarr;</span>
           </button>
         </div>
       )}
