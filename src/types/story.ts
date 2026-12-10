@@ -13,6 +13,8 @@ export type CharacterAction =
   | 'walk'
   | 'limp';
 
+export type CharacterReaction = 'surprised' | 'sad' | 'question' | 'idea';
+
 export type AmbientEffect =
   | 'none'
   | 'sunbeams'
@@ -26,6 +28,10 @@ export interface CharacterSlot {
   image: string;
   active: boolean;
   action?: CharacterAction;
+  /** Expressive reaction marker (e.g., 'surprised' displays a stylized '!' emblem) */
+  reaction?: CharacterReaction;
+  /** Optional custom ground placement (e.g., 'resting-low' nestled near tree roots) */
+  placement?: 'default' | 'resting-low';
   /** Optional 2-frame quadruped stride cycle images for 'walk' or 'limp' actions */
   walkFrames?: [string, string];
 }
@@ -47,6 +53,8 @@ export interface SceneBeat {
   visualEffect?: VisualEffect;
   /** Expressive animation for the active character on this beat */
   action?: CharacterAction;
+  /** Optional reaction marker for the active character */
+  reaction?: CharacterReaction;
   /** Subtle ambient stage atmosphere overlay */
   ambientEffect?: AmbientEffect;
   /** Triggers a "Did You Know?" badge */

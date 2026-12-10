@@ -7,20 +7,29 @@ import { EndingSummaryScreen } from './components/EndingSummaryScreen';
 import { FactModal } from './components/FactModal';
 import { FieldNotebookDrawer } from './components/FieldNotebookDrawer';
 import { HistoricalArtifactModal } from './components/HistoricalArtifactModal';
+import { LoadingScreen } from './components/LoadingScreen';
 import { StageViewport } from './components/StageViewport';
 import { TitleScreen } from './components/TitleScreen';
-import { AudioProvider } from './context/AudioContext';
+import { AudioProvider, useAudio } from './context/AudioContext';
 import { StoryProvider, useStory } from './context/StoryContext';
+import {
+  useChapterPreloader,
+  useInitialPreloader,
+} from './hooks/useAssetPreloader';
 
 function StoryboardShell() {
   const { view, currentChapter, currentBeat, currentChapterId } = useStory();
+  const { audioReady } = useAudio();
+
+  const { progress, isReady } = useInitialPreloader(audioReady);
+  useChapterPreloader(currentChapterId);
 
   const [isNotebookOpen, setIsNotebookOpen] = useState(false);
   const [isChapterMapOpen, setIsChapterMapOpen] = useState(false);
   const [activeFactId, setActiveFactId] = useState<string | null>(null);
   const [isArtifactOpen, setIsArtifactOpen] = useState(false);
 
-  // Chapter transition title card state
+  // Full-screen chapter transition title card state
   const [shownChapterBannerId, setShownChapterBannerId] = useState<
     number | null
   >(null);
@@ -34,7 +43,7 @@ function StoryboardShell() {
 
     const hideTimer = window.setTimeout(() => {
       setShownChapterBannerId(null);
-    }, 1850);
+    }, 1900);
 
     return () => {
       window.clearTimeout(showTimer);
@@ -43,6 +52,7 @@ function StoryboardShell() {
   }, [currentChapterId, view]);
 
   const isAnyModalOpen =
+    !isReady ||
     isNotebookOpen ||
     isChapterMapOpen ||
     activeFactId !== null ||
@@ -51,6 +61,9 @@ function StoryboardShell() {
 
   return (
     <div className="relative h-dvh w-screen overflow-hidden bg-ink text-ink">
+      {/* Initial Ghibli Parchment Preloader */}
+      <LoadingScreen isVisible={!isReady} progress={progress} />
+
       <AnimatePresence mode="wait">
         {view === 'title' && (
           <motion.div
@@ -58,7 +71,7 @@ function StoryboardShell() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
+            transition={{ duration: 0.45, ease: 'easeInOut' }}
           >
             <TitleScreen onOpenChapterMap={() => setIsChapterMapOpen(true)} />
           </motion.div>
@@ -70,7 +83,7 @@ function StoryboardShell() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
+            transition={{ duration: 0.45, ease: 'easeInOut' }}
             className="relative"
           >
             <StageViewport
@@ -89,7 +102,7 @@ function StoryboardShell() {
               }
             />
 
-            {/* Chapter Transition Title Card */}
+            {/* Full-Screen Cinematic Chapter Transition Title Card */}
             <AnimatePresence>
               {shownChapterBannerId === currentChapter.id && (
                 <motion.div
@@ -97,16 +110,16 @@ function StoryboardShell() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.35 }}
+                  transition={{ duration: 0.45, ease: 'easeInOut' }}
                   onClick={() => setShownChapterBannerId(null)}
-                  className="fixed inset-0 z-40 flex cursor-pointer items-center justify-center bg-ink/60 p-4 backdrop-blur-xs"
+                  className="fixed inset-0 z-40 flex cursor-pointer items-center justify-center bg-ink/75 p-4 backdrop-blur-sm"
                 >
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.94, y: 12 }}
+                    initial={{ opacity: 0, scale: 0.95, y: 12 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.96, y: -8 }}
-                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className="w-full max-w-lg rounded-3xl border-2 border-ink bg-parchment/95 px-8 py-7 text-center shadow-2xl"
+                    exit={{ opacity: 0, scale: 0.97, y: -8 }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    className="w-full max-w-lg rounded-3xl border-2 border-ink bg-parchment/96 px-8 py-7 text-center shadow-2xl"
                   >
                     <div className="mx-auto inline-flex items-center gap-2 rounded-full bg-teal-slate px-3.5 py-1 font-ui text-xs font-bold tracking-wider text-parchment uppercase">
                       <BookOpen className="h-3.5 w-3.5" />
@@ -131,10 +144,11 @@ function StoryboardShell() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.55, ease: 'easeInOut' }}
           >
             <EndingSummaryScreen
               onOpenNotebook={() => setIsNotebookOpen(true)}
+              onOpenChapterMap={() => setIsChapterMapOpen(true)}
             />
           </motion.div>
         )}

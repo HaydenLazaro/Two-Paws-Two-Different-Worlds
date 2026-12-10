@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type MouseEvent } from 'react';
+import { useEffect, type MouseEvent } from 'react';
 import { motion } from 'framer-motion';
 import {
   ChevronLeft,
@@ -14,7 +14,6 @@ export interface DialogueBoxProps {
   totalBeats: number;
   canGoBack: boolean;
   isLastBeatOfStory: boolean;
-  typewriterEnabled: boolean;
   isKeyboardDisabled?: boolean;
   onNext: () => void;
   onPrev: () => void;
@@ -22,63 +21,18 @@ export interface DialogueBoxProps {
   onOpenArtifact?: (artifactId: 'act-2461') => void;
 }
 
-const CHAR_INTERVAL_MS = 18;
-
 export function DialogueBox({
   beat,
   beatIndex,
   totalBeats,
   canGoBack,
   isLastBeatOfStory,
-  typewriterEnabled,
   isKeyboardDisabled = false,
   onNext,
   onPrev,
   onOpenFact,
   onOpenArtifact,
 }: DialogueBoxProps) {
-  const [typedState, setTypedState] = useState<{
-    beatId: string;
-    chars: number;
-  }>({
-    beatId: beat.id,
-    chars: typewriterEnabled ? 0 : beat.text.length,
-  });
-
-  const visibleChars = !typewriterEnabled
-    ? beat.text.length
-    : typedState.beatId === beat.id
-      ? typedState.chars
-      : 0;
-
-  const isTyping = typewriterEnabled && visibleChars < beat.text.length;
-  const displayedText = beat.text.slice(0, visibleChars);
-
-  useEffect(() => {
-    if (!typewriterEnabled) return;
-    if (visibleChars >= beat.text.length) return;
-
-    const timer = window.setTimeout(() => {
-      setTypedState({
-        beatId: beat.id,
-        chars: visibleChars + 1,
-      });
-    }, CHAR_INTERVAL_MS);
-
-    return () => window.clearTimeout(timer);
-  }, [beat.id, beat.text.length, typewriterEnabled, visibleChars]);
-
-  const finishOrAdvance = useCallback(() => {
-    if (isTyping) {
-      setTypedState({
-        beatId: beat.id,
-        chars: beat.text.length,
-      });
-    } else {
-      onNext();
-    }
-  }, [beat.id, beat.text.length, isTyping, onNext]);
-
   useEffect(() => {
     if (isKeyboardDisabled) return;
 
@@ -102,7 +56,7 @@ export function DialogueBox({
           return;
         }
         event.preventDefault();
-        finishOrAdvance();
+        onNext();
       } else if (event.key === 'ArrowLeft') {
         if (canGoBack) {
           event.preventDefault();
@@ -113,11 +67,7 @@ export function DialogueBox({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [canGoBack, finishOrAdvance, isKeyboardDisabled, onPrev]);
-
-  const handleBoxClick = () => {
-    finishOrAdvance();
-  };
+  }, [canGoBack, isKeyboardDisabled, onNext, onPrev]);
 
   const stopAndRun =
     (fn: () => void) => (e: MouseEvent<HTMLButtonElement>) => {
@@ -127,19 +77,11 @@ export function DialogueBox({
 
   return (
     <div className="absolute inset-x-4 bottom-4 z-30 md:inset-x-auto md:left-1/2 md:w-[min(920px,92vw)] md:-translate-x-1/2">
-      <motion.div
-        key={beat.id}
-        initial={{ opacity: 0.85, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.2 }}
-        onClick={handleBoxClick}
+      <div
+        onClick={onNext}
         role="button"
         tabIndex={0}
-        aria-label={
-          isTyping
-            ? 'Finish revealing dialogue'
-            : 'Advance to next story beat'
-        }
+        aria-label="Advance to next story beat"
         className="relative cursor-pointer rounded-2xl border-2 border-ink/85 bg-parchment/95 px-5 pt-5 pb-4 text-left shadow-[0_12px_32px_rgba(35,31,32,0.28)] backdrop-blur-md transition-colors hover:border-ink sm:px-7 sm:pt-6 sm:pb-4"
       >
         {/* Speaker Nameplate Pill */}
@@ -164,7 +106,7 @@ export function DialogueBox({
                   repeat: Infinity,
                   ease: 'easeInOut',
                 }}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-ink bg-marigold px-3.5 py-1 text-xs font-bold text-ink shadow-md transition-transform hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-ink sm:text-xs"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-ink bg-marigold px-3.5 py-1 font-ui text-xs font-bold text-ink shadow-md transition-transform hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-ink"
               >
                 <Newspaper className="h-3.5 w-3.5" />
                 <span>Inspect 1915 Newspaper Clipping</span>
@@ -181,7 +123,7 @@ export function DialogueBox({
                   repeat: Infinity,
                   ease: 'easeInOut',
                 }}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-ink bg-marigold px-3.5 py-1 text-xs font-bold text-ink shadow-md transition-all hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-ink"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-ink bg-marigold px-3.5 py-1 font-ui text-xs font-bold text-ink shadow-md transition-all hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-ink"
               >
                 <Lightbulb className="h-3.5 w-3.5" />
                 <span>Did You Know?</span>
@@ -190,20 +132,18 @@ export function DialogueBox({
           </div>
         )}
 
-        {/* Dialogue / Narration Body */}
-        <p
+        {/* Instant Dialogue / Narration Body with Subtle 150ms Fade */}
+        <motion.p
+          key={beat.id}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.15, ease: 'easeOut' }}
           className={`min-h-[3.75rem] font-body text-sm leading-relaxed text-[#2B241F] sm:min-h-[4.25rem] sm:text-base sm:leading-relaxed md:text-[1.075rem] ${
             beat.speaker ? 'font-normal' : 'italic text-[#2B241F]/90'
           }`}
         >
-          {displayedText}
-          {isTyping && (
-            <span
-              aria-hidden="true"
-              className="ml-0.5 inline-block h-4 w-0.5 animate-pulse bg-ink/70 align-middle"
-            />
-          )}
-        </p>
+          {beat.text}
+        </motion.p>
 
         {/* Bottom Controls Bar */}
         <div className="mt-3 flex items-center justify-between border-t border-ink/10 pt-2.5 font-ui text-xs text-ink/65">
@@ -213,9 +153,7 @@ export function DialogueBox({
             </span>
             <span className="hidden text-ink/40 sm:inline">•</span>
             <span className="hidden sm:inline">
-              {isTyping
-                ? 'Click or press Space to finish'
-                : 'Click or press Space to continue'}
+              Click or press Space to continue
             </span>
           </div>
 
@@ -232,21 +170,15 @@ export function DialogueBox({
 
             <button
               type="button"
-              onClick={stopAndRun(finishOrAdvance)}
+              onClick={stopAndRun(onNext)}
               className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-ink bg-ink px-3 py-1 font-semibold text-parchment transition-colors hover:bg-teal-slate hover:border-teal-slate"
             >
-              <span>
-                {isTyping
-                  ? 'Skip'
-                  : isLastBeatOfStory
-                    ? 'Finish Story'
-                    : 'Next'}
-              </span>
+              <span>{isLastBeatOfStory ? 'Finish Story' : 'Next'}</span>
               <ChevronRight className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

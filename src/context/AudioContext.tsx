@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  AUDIO_TRACKS,
   getAudioTrackById,
   getDefaultTrackForStory,
   type AudioTrack,
@@ -18,7 +19,8 @@ import {
 import { useStory } from './StoryContext';
 
 const AUDIO_STORAGE_KEY = 'gerphis_storyboard_audio_v1';
-const CROSSFADE_HALF_MS = 200; // 200ms fade out + 200ms fade in = 400ms smooth crossfade
+const CROSSFADE_MS = 400;
+const AUDIO_READY_FALLBACK_MS = 2800;
 
 interface PersistedAudioState {
   isMuted: boolean;
@@ -32,6 +34,7 @@ export interface AudioContextValue {
   selectedTrack: TrackSelection;
   activeTrack: AudioTrack;
   isPlaying: boolean;
+  audioReady: boolean;
   hasUnlockedAudio: boolean;
   unavailableTracks: TrackId[];
   toggleMute: () => void;
@@ -86,12 +89,15 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   const [persisted, setPersisted] = useState<PersistedAudioState>(
     loadInitialAudioState,
   );
+  const [audioReady, setAudioReady] = useState(false);
   const [hasUnlockedAudio, setHasUnlockedAudio] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [unavailableTracks, setUnavailableTracks] = useState<TrackId[]>([]);
 
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const currentTrackIdRef = useRef<TrackId | null>(null);
+  const poolRef = useRef<Partial<Record<TrackId, HTMLAudioElement>>>({});
+  const readyTracksRef = useRef<Set<TrackId>>(new Set());
+  const activeTrackIdRef = useRef<TrackId | null>(null);
+  const transitionIdRef = useRef(0);
   const fadeFrameRef = useRef<number | null>(null);
   const volumeRef = useRef(persisted.volume);
   const isMutedRef = useRef(persisted.isMuted);
@@ -135,150 +141,224 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const animateVolume = useCallback(
-    (
-      audio: HTMLAudioElement,
-      from: number,
-      to: number,
-      durationMs: number,
-      onComplete?: () => void,
-    ) => {
-      cancelFade();
-      const start = performance.now();
-      const safeFrom = Math.min(1, Math.max(0, from));
-      const safeTo = Math.min(1, Math.max(0, to));
+  const silenceAllExcept = useCallback((keepId: TrackId | null) => {
+    for (const track of AUDIO_TRACKS) {
+      if (track.id === keepId) continue;
+      const el = poolRef.current[track.id];
+      if (el) {
+        el.volume = 0;
+        if (!el.paused) el.pause();
+      }
+    }
+  }, []);
 
-      if (durationMs <= 0 || Math.abs(safeFrom - safeTo) < 0.002) {
-        audio.volume = safeTo;
-        onComplete?.();
+  // Preload all 4 dedicated looping HTMLAudioElement instances upfront
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const cleanups: Array<() => void> = [];
+    const fallbackTimer = window.setTimeout(() => {
+      setAudioReady(true);
+    }, AUDIO_READY_FALLBACK_MS);
+
+    for (const track of AUDIO_TRACKS) {
+      const audio = new Audio();
+      audio.src = track.src;
+      audio.loop = true;
+      audio.preload = 'auto';
+      audio.volume = 0;
+
+      const markReady = () => {
+        readyTracksRef.current.add(track.id);
+        setUnavailableTracks((prev) => prev.filter((id) => id !== track.id));
+        if (track.id === 'neighborhood') {
+          setAudioReady(true);
+        }
+      };
+
+      const handleError = () => {
+        setUnavailableTracks((prev) =>
+          prev.includes(track.id) ? prev : [...prev, track.id],
+        );
+        if (track.id === 'neighborhood') {
+          setAudioReady(true);
+        }
+      };
+
+      const handlePlay = () => {
+        if (activeTrackIdRef.current === track.id) {
+          setIsPlaying(true);
+        }
+      };
+
+      const handlePause = () => {
+        if (activeTrackIdRef.current === track.id) {
+          setIsPlaying(false);
+        }
+      };
+
+      audio.addEventListener('canplaythrough', markReady);
+      audio.addEventListener('loadeddata', markReady);
+      audio.addEventListener('error', handleError);
+      audio.addEventListener('play', handlePlay);
+      audio.addEventListener('pause', handlePause);
+
+      poolRef.current[track.id] = audio;
+      audio.load();
+
+      cleanups.push(() => {
+        audio.removeEventListener('canplaythrough', markReady);
+        audio.removeEventListener('loadeddata', markReady);
+        audio.removeEventListener('error', handleError);
+        audio.removeEventListener('play', handlePlay);
+        audio.removeEventListener('pause', handlePause);
+        audio.pause();
+        audio.src = '';
+      });
+    }
+
+    const readySet = readyTracksRef.current;
+
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      cancelFade();
+      cleanups.forEach((fn) => fn());
+      poolRef.current = {};
+      readySet.clear();
+    };
+  }, [cancelFade]);
+
+  const waitForTrackReady = useCallback(
+    (trackId: TrackId): Promise<HTMLAudioElement | null> => {
+      const el = poolRef.current[trackId];
+      if (!el) return Promise.resolve(null);
+      if (readyTracksRef.current.has(trackId) || el.readyState >= 2) {
+        readyTracksRef.current.add(trackId);
+        return Promise.resolve(el);
+      }
+
+      return new Promise((resolve) => {
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          window.clearTimeout(timer);
+          el.removeEventListener('canplaythrough', done);
+          el.removeEventListener('loadeddata', done);
+          el.removeEventListener('error', done);
+          resolve(el);
+        };
+        const timer = window.setTimeout(done, 1200);
+        el.addEventListener('canplaythrough', done, { once: true });
+        el.addEventListener('loadeddata', done, { once: true });
+        el.addEventListener('error', done, { once: true });
+        el.load();
+      });
+    },
+    [],
+  );
+
+  const crossfadeToTrack = useCallback(
+    async (targetId: TrackId) => {
+      const myTransition = ++transitionIdRef.current;
+      const prevId = activeTrackIdRef.current;
+      const prevEl = prevId ? poolRef.current[prevId] : undefined;
+
+      // Ensure target track is buffered before fading out active track
+      const nextEl = await waitForTrackReady(targetId);
+      if (myTransition !== transitionIdRef.current || !nextEl) return;
+
+      // Never allow stray background tracks to overlap
+      silenceAllExcept(prevId === targetId ? targetId : prevId);
+
+      const targetVol = isMutedRef.current ? 0 : volumeRef.current;
+
+      if (prevId === targetId && !nextEl.paused) {
+        nextEl.volume = targetVol;
         return;
       }
 
+      cancelFade();
+      activeTrackIdRef.current = targetId;
+      nextEl.volume = 0;
+
+      const playPromise = nextEl.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        try {
+          await playPromise;
+        } catch {
+          if (myTransition === transitionIdRef.current) {
+            setIsPlaying(false);
+          }
+          return;
+        }
+      }
+
+      if (myTransition !== transitionIdRef.current) {
+        nextEl.volume = 0;
+        nextEl.pause();
+        return;
+      }
+
+      setIsPlaying(true);
+
+      const fromEl =
+        prevEl && prevEl !== nextEl && !prevEl.paused ? prevEl : null;
+      const startPrevVol = fromEl ? fromEl.volume : 0;
+      const startTime = performance.now();
+
       const step = (now: number) => {
-        const progress = Math.min(1, (now - start) / durationMs);
-        audio.volume = Math.min(
-          1,
-          Math.max(0, safeFrom + (safeTo - safeFrom) * progress),
-        );
-        if (progress < 1) {
+        if (myTransition !== transitionIdRef.current) return;
+        const t = Math.min(1, (now - startTime) / CROSSFADE_MS);
+        const desiredTargetVol = isMutedRef.current ? 0 : volumeRef.current;
+
+        nextEl.volume = Math.min(1, Math.max(0, desiredTargetVol * t));
+        if (fromEl) {
+          fromEl.volume = Math.min(1, Math.max(0, startPrevVol * (1 - t)));
+        }
+
+        if (t < 1) {
           fadeFrameRef.current = window.requestAnimationFrame(step);
         } else {
           fadeFrameRef.current = null;
-          onComplete?.();
+          if (fromEl) {
+            fromEl.volume = 0;
+            fromEl.pause();
+          }
+          silenceAllExcept(targetId);
         }
       };
 
       fadeFrameRef.current = window.requestAnimationFrame(step);
     },
-    [cancelFade],
+    [cancelFade, silenceAllExcept, waitForTrackReady],
   );
 
-  // Initialize single looping HTMLAudioElement
+  // Switch track smoothly whenever resolvedTrackId changes after user interaction
   useEffect(() => {
-    const audio = new Audio();
-    audio.loop = true;
-    audio.preload = 'auto';
-    audio.volume = 0;
+    if (!hasUnlockedAudio) return;
+    void crossfadeToTrack(activeTrack.id);
+  }, [activeTrack.id, crossfadeToTrack, hasUnlockedAudio]);
 
-    const handlePlay = () => setIsPlaying(true);
-    const handlePause = () => setIsPlaying(false);
-    const handleError = () => {
-      const failedId = currentTrackIdRef.current;
-      setIsPlaying(false);
-      if (failedId) {
-        setUnavailableTracks((prev) =>
-          prev.includes(failedId) ? prev : [...prev, failedId],
-        );
-      }
-    };
-
-    audio.addEventListener('play', handlePlay);
-    audio.addEventListener('pause', handlePause);
-    audio.addEventListener('error', handleError);
-
-    audioRef.current = audio;
-
-    return () => {
-      cancelFade();
-      audio.removeEventListener('play', handlePlay);
-      audio.removeEventListener('pause', handlePause);
-      audio.removeEventListener('error', handleError);
-      audio.pause();
-      audio.src = '';
-      audioRef.current = null;
-    };
-  }, [cancelFade]);
-
-  const startTrackWithFadeIn = useCallback(
-    (track: AudioTrack) => {
-      const audio = audioRef.current;
-      if (!audio) return;
-
-      currentTrackIdRef.current = track.id;
-      audio.src = track.src;
-      audio.load();
-      audio.volume = 0;
-
-      const targetVol = isMutedRef.current ? 0 : volumeRef.current;
-
-      const playPromise = audio.play();
-      if (playPromise && typeof playPromise.then === 'function') {
-        playPromise
-          .then(() => {
-            setUnavailableTracks((prev) =>
-              prev.filter((id) => id !== track.id),
-            );
-            animateVolume(audio, 0, targetVol, CROSSFADE_HALF_MS);
-          })
-          .catch(() => {
-            // Gracefully ignore autoplay or missing-file rejections
-            setIsPlaying(false);
-          });
-      }
-    },
-    [animateVolume],
-  );
-
-  // Crossfade whenever the resolved track changes (after user unlock)
+  // Apply mute/volume changes immediately to active track
   useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio || !hasUnlockedAudio) return;
-
-    if (currentTrackIdRef.current === activeTrack.id && !audio.paused) {
-      return;
-    }
-
-    if (!audio.paused && currentTrackIdRef.current !== null) {
-      animateVolume(audio, audio.volume, 0, CROSSFADE_HALF_MS, () => {
-        audio.pause();
-        startTrackWithFadeIn(activeTrack);
-      });
-    } else {
-      startTrackWithFadeIn(activeTrack);
-    }
-  }, [activeTrack, animateVolume, hasUnlockedAudio, startTrackWithFadeIn]);
-
-  // Apply mute / volume changes immediately on active audio element
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
+    const activeId = activeTrackIdRef.current;
+    if (!activeId) return;
+    const el = poolRef.current[activeId];
+    if (!el) return;
     cancelFade();
-    audio.volume = persisted.isMuted ? 0 : persisted.volume;
-  }, [cancelFade, persisted.isMuted, persisted.volume]);
+    silenceAllExcept(activeId);
+    el.volume = persisted.isMuted ? 0 : persisted.volume;
+  }, [cancelFade, persisted.isMuted, persisted.volume, silenceAllExcept]);
 
   const unlockAudio = useCallback(() => {
     if (hasUnlockedRef.current) return;
     hasUnlockedRef.current = true;
     setHasUnlockedAudio(true);
+    void crossfadeToTrack(activeTrack.id);
+  }, [activeTrack.id, crossfadeToTrack]);
 
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (currentTrackIdRef.current !== activeTrack.id || audio.paused) {
-      startTrackWithFadeIn(activeTrack);
-    }
-  }, [activeTrack, startTrackWithFadeIn]);
-
-  // Cleanly unlock playback on the user's first click/interaction anywhere in the app
+  // Start playback cleanly on first user interaction anywhere in the app
   useEffect(() => {
     if (hasUnlockedAudio) return;
 
@@ -312,7 +392,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       setPersisted((prev) => ({
         ...prev,
         volume: clamped,
-        isMuted: clamped === 0 ? true : false,
+        isMuted: clamped === 0,
       }));
     },
     [unlockAudio],
@@ -333,6 +413,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       selectedTrack: persisted.selectedTrack,
       activeTrack,
       isPlaying,
+      audioReady,
       hasUnlockedAudio,
       unavailableTracks,
       toggleMute,
@@ -346,6 +427,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       persisted.selectedTrack,
       activeTrack,
       isPlaying,
+      audioReady,
       hasUnlockedAudio,
       unavailableTracks,
       toggleMute,

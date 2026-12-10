@@ -19,7 +19,6 @@ export interface StoryState {
   unlockedChapters: number[];
   collectedFacts: string[];
   consultedExperts: string[];
-  typewriterEnabled: boolean;
 }
 
 export interface StoryContextValue extends StoryState {
@@ -34,7 +33,6 @@ export interface StoryContextValue extends StoryState {
   jumpToChapter: (chapterId: number) => void;
   collectFact: (factId: string) => void;
   consultExpert: (expertId: string) => void;
-  toggleTypewriter: () => void;
   unlockAllChapters: () => void;
   resetProgress: () => void;
 }
@@ -50,7 +48,6 @@ const DEFAULT_STATE: StoryState = {
   unlockedChapters: ALL_CHAPTER_IDS,
   collectedFacts: ALL_FACT_IDS,
   consultedExperts: [],
-  typewriterEnabled: true,
 };
 
 function getChapterById(chapterId: number): Chapter {
@@ -68,7 +65,8 @@ function loadInitialState(): StoryState {
       window.localStorage.getItem('gerphis_storyboard_state_v1');
     if (!raw) return DEFAULT_STATE;
 
-    const parsed = JSON.parse(raw) as Partial<StoryState>;
+    // Safely ignore any deprecated fields like `typewriterEnabled`
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
 
     const validView: StoryView =
       parsed.view === 'title' ||
@@ -89,8 +87,6 @@ function loadInitialState(): StoryState {
         ? Math.min(Math.max(0, parsed.currentBeatIndex), maxBeatIndex)
         : 0;
 
-    // Always keep all 9 chapters and all 7 facts unlocked by default
-    const unlockedChapters = ALL_CHAPTER_IDS;
     const collectedFacts = Array.from(
       new Set([
         ...ALL_FACT_IDS,
@@ -112,19 +108,13 @@ function loadInitialState(): StoryState {
         )
       : [];
 
-    const typewriterEnabled =
-      typeof parsed.typewriterEnabled === 'boolean'
-        ? parsed.typewriterEnabled
-        : DEFAULT_STATE.typewriterEnabled;
-
     return {
       view: validView,
       currentChapterId: chapter.id,
       currentBeatIndex: beatIndex,
-      unlockedChapters,
+      unlockedChapters: ALL_CHAPTER_IDS,
       collectedFacts,
       consultedExperts,
-      typewriterEnabled,
     };
   } catch {
     return DEFAULT_STATE;
@@ -273,13 +263,6 @@ export function StoryProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const toggleTypewriter = useCallback(() => {
-    setState((prev) => ({
-      ...prev,
-      typewriterEnabled: !prev.typewriterEnabled,
-    }));
-  }, []);
-
   const unlockAllChapters = useCallback(() => {
     setState((prev) => ({
       ...prev,
@@ -320,7 +303,6 @@ export function StoryProvider({ children }: { children: ReactNode }) {
       jumpToChapter,
       collectFact,
       consultExpert,
-      toggleTypewriter,
       unlockAllChapters,
       resetProgress,
     };
@@ -334,7 +316,6 @@ export function StoryProvider({ children }: { children: ReactNode }) {
     jumpToChapter,
     collectFact,
     consultExpert,
-    toggleTypewriter,
     unlockAllChapters,
     resetProgress,
   ]);

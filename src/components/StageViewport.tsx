@@ -4,8 +4,6 @@ import {
   BookOpen,
   Map as MapIcon,
   TrendingUp,
-  Type,
-  Zap,
 } from 'lucide-react';
 import { useStory } from '../context/StoryContext';
 import { CHAPTERS } from '../data/chapters';
@@ -237,10 +235,8 @@ export function StageViewport({
     currentChapter,
     currentBeat,
     currentBeatIndex,
-    typewriterEnabled,
     nextBeat,
     prevBeat,
-    toggleTypewriter,
     collectFact,
   } = useStory();
 
@@ -373,27 +369,6 @@ export function StageViewport({
 
           <button
             type="button"
-            onClick={toggleTypewriter}
-            aria-pressed={typewriterEnabled}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-ink/20 bg-parchment/90 px-3 py-1.5 text-xs font-semibold text-ink shadow-sm backdrop-blur-md transition-colors hover:border-teal-slate hover:bg-parchment"
-            title={
-              typewriterEnabled
-                ? 'Typewriter ON — click for instant text'
-                : 'Instant text — click to enable typewriter'
-            }
-          >
-            {typewriterEnabled ? (
-              <Type className="h-3.5 w-3.5 text-marigold" />
-            ) : (
-              <Zap className="h-3.5 w-3.5 text-teal-slate" />
-            )}
-            <span className="hidden sm:inline">
-              {typewriterEnabled ? 'Typewriter' : 'Instant'}
-            </span>
-          </button>
-
-          <button
-            type="button"
             onClick={onOpenChapterMap}
             className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-ink/20 bg-parchment/90 px-3 py-1.5 text-xs font-semibold text-ink shadow-sm backdrop-blur-md transition-colors hover:border-teal-slate hover:bg-parchment"
             title="Open Chapter Map"
@@ -441,12 +416,14 @@ export function StageViewport({
             character={currentBeat.leftCharacter}
             position="left"
             action={currentBeat.action}
+            reaction={currentBeat.reaction}
             beatId={currentBeat.id}
           />
           <CharacterSprite
             character={currentBeat.rightCharacter}
             position="right"
             action={currentBeat.action}
+            reaction={currentBeat.reaction}
             beatId={currentBeat.id}
           />
         </>
@@ -467,7 +444,6 @@ export function StageViewport({
           totalBeats={currentChapter.beats.length}
           canGoBack={canGoBack}
           isLastBeatOfStory={isLastBeatOfStory}
-          typewriterEnabled={typewriterEnabled}
           isKeyboardDisabled={isModalOpen}
           onNext={nextBeat}
           onPrev={prevBeat}

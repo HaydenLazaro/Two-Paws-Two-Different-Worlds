@@ -12,6 +12,11 @@ const BG = {
   poundShelter: 'images/backgrounds/bg-pound-shelter.webp',
   historySpanish: 'images/backgrounds/bg-history-spanish.webp',
   schoolyardSoil: 'images/backgrounds/bg-schoolyard-soil.webp',
+  history1915: 'images/backgrounds/bg-history-1915.webp',
+  outdatedData: 'images/backgrounds/bg-outdated-data.webp',
+  urbanRuralGap: 'images/backgrounds/bg-urban-rural-gap.webp',
+  biteClinic: 'images/backgrounds/bg-bite-clinic.webp',
+  toxocaraSoil: 'images/backgrounds/bg-toxocara-soil.webp',
 } as const;
 
 const CHAR = {
@@ -305,6 +310,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch1-9',
+        reaction: 'sad',
         action: 'droop',
         text: "Bantay's tail stopped wagging. He had never thought much about animals living on the streets. After all, he had a family who fed him, cared for him, and made sure he was safe.",
         background: BG.alley,
@@ -341,6 +347,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch1-11',
+        reaction: 'sad',
         action: 'droop',
         speaker: 'Bantay',
         text: 'Bantay lowered his head. "I\'m sorry, Muning. I never realized it was this difficult. But why are there so many animals living on the streets?"',
@@ -626,6 +633,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch2-9',
+        reaction: 'sad',
         action: 'droop',
         ambientEffect: 'sepia-grain',
         speaker: 'Bantay',
@@ -651,7 +659,7 @@ export const CHAPTERS: Chapter[] = [
         ambientEffect: 'sepia-grain',
         speaker: 'Lolo Pusa',
         text: '"It certainly reflects how differently the problem was approached back then," Lolo Pusa answered. "But the response continued to develop." He pointed his paw toward an old newspaper clipping lying nearby.',
-        background: BG.oldTree,
+        background: BG.history1915,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -672,7 +680,7 @@ export const CHAPTERS: Chapter[] = [
         ambientEffect: 'sepia-grain',
         speaker: 'Lolo Pusa',
         text: '"During the American colonial period, the government began establishing more formal rules. On February 4, 1915, Act No. 2461 was passed. It allowed health authorities to require dog owners to muzzle or restrain their animals during serious rabies outbreaks. Owners who disobeyed could face fines of up to ₱200, imprisonment for up to six months, or both."',
-        background: BG.oldTree,
+        background: BG.history1915,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -691,6 +699,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch2-12',
+        reaction: 'surprised',
         speaker: 'Bantay',
         text: '"So the government was already making laws to control animals?" Bantay asked.',
         background: BG.oldTree,
@@ -855,6 +864,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch3-5',
+        reaction: 'surprised',
         action: 'hop',
         ambientEffect: 'dust-motes',
         speaker: 'Bantay',
@@ -919,7 +929,7 @@ export const CHAPTERS: Chapter[] = [
         ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"That\'s another challenge," Muning answered. "Some estimates used for planning are already outdated. For example, a 2019 estimate placed the number of stray dogs and cats at around 12 million, but that figure has not been updated. There are also differences in how animal populations are estimated."',
-        background: BG.busyStreet,
+        background: BG.outdatedData,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -939,7 +949,7 @@ export const CHAPTERS: Chapter[] = [
         ambientEffect: 'dust-motes',
         speaker: 'Lolo Pusa',
         text: 'Lolo Pusa, who had been listening nearby, added, "Research has also found that dog population estimates can be much higher than older government assumptions. One study estimated 208.7 dogs per 1,000 people in urban areas and 256.3 in rural areas. When planning relies on inaccurate numbers, communities may not have enough vaccines, funding, or veterinary services."',
-        background: BG.busyStreet,
+        background: BG.urbanRuralGap,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -983,6 +993,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch3-11',
+        reaction: 'sad',
         action: 'droop',
         ambientEffect: 'dust-motes',
         speaker: 'Bantay',
@@ -1093,6 +1104,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-4',
+        reaction: 'sad',
         action: 'droop',
         ambientEffect: 'dust-motes',
         speaker: 'Bantay',
@@ -1139,7 +1151,7 @@ export const CHAPTERS: Chapter[] = [
         ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: 'Muning continued, "The Department of Health reported 426 human rabies deaths in the Philippines in 2024, compared with 235 in 2020. In fact, all 426 reported cases in 2024 were fatal. And this problem does not involve stray animals alone. Reports showed that both owned pets and stray animals were involved in rabies transmission."',
-        background: BG.park,
+        background: BG.biteClinic,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1161,11 +1173,12 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-7',
+        reaction: 'sad',
         action: 'droop',
         ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: 'Bantay looked worried. "So even pets with owners can contribute to the problem?"',
-        background: BG.park,
+        background: BG.biteClinic,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1186,7 +1199,7 @@ export const CHAPTERS: Chapter[] = [
         ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"Yes," Muning replied. "An animal\'s ownership status does not automatically make it safe. Vaccination and responsible supervision matter. In 2024, 41% of reported cases involved unvaccinated animals, while 56% involved animals with unknown vaccination status."',
-        background: BG.park,
+        background: BG.biteClinic,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1211,7 +1224,7 @@ export const CHAPTERS: Chapter[] = [
         ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: 'Bantay thought about the dogs he often saw wandering without leashes. "I suppose that\'s why owners need to make sure their pets are vaccinated and properly supervised."',
-        background: BG.park,
+        background: BG.biteClinic,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1232,7 +1245,7 @@ export const CHAPTERS: Chapter[] = [
         ambientEffect: 'dust-motes',
         speaker: 'Lolo Pusa',
         text: '"Exactly," said Lolo Pusa. "And animal bites also place pressure on healthcare services. In the first quarter of 2025 alone, Region 1 recorded 62,638 animal bite cases. Communities need accessible treatment and enough resources to respond to these incidents."',
-        background: BG.park,
+        background: BG.biteClinic,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1253,11 +1266,12 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-11',
+        reaction: 'sad',
         action: 'droop',
         ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: '"That\'s a lot of people needing help," Bantay said.',
-        background: BG.park,
+        background: BG.biteClinic,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1299,6 +1313,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch4-13',
+        reaction: 'sad',
         action: 'droop',
         ambientEffect: 'dust-motes',
         speaker: 'Bantay',
@@ -1394,7 +1409,7 @@ export const CHAPTERS: Chapter[] = [
         ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: 'A few steps away, Muning stopped beside a patch of soil where children had been playing. "Look around, Bantay. Do you see the animal waste left in public spaces?"',
-        background: BG.playgroundSoil,
+        background: BG.toxocaraSoil,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1415,7 +1430,7 @@ export const CHAPTERS: Chapter[] = [
         ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: 'Bantay nodded. "I\'ve seen it before, but I never thought much about it."',
-        background: BG.playgroundSoil,
+        background: BG.toxocaraSoil,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1436,7 +1451,7 @@ export const CHAPTERS: Chapter[] = [
         ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"Animal feces can contaminate soil and other surfaces with parasites," Muning explained. "One example is Toxocara, a type of roundworm. Dogs can carry Toxocara canis, while cats can carry Toxocara cati. People, especially children, may become infected after accidentally swallowing parasite eggs from contaminated soil or objects."',
-        background: BG.playgroundSoil,
+        background: BG.toxocaraSoil,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1479,6 +1494,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch5-5',
+        reaction: 'surprised',
         action: 'hop',
         ambientEffect: 'dust-motes',
         speaker: 'Bantay',
@@ -1487,7 +1503,7 @@ export const CHAPTERS: Chapter[] = [
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
-          image: CHAR.bantaySad,
+          image: CHAR.bantayCurious,
           active: true,
         },
         rightCharacter: {
@@ -1529,12 +1545,13 @@ export const CHAPTERS: Chapter[] = [
         ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: 'Muning pointed toward a nearby playground. "Children are particularly vulnerable because they often play with soil and objects that may be contaminated."',
-        background: BG.playgroundSoil,
+        background: BG.toxocaraSoil,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
           image: CHAR.bantaySad,
           active: false,
+          reaction: 'sad',
         },
         rightCharacter: {
           id: 'muning',
@@ -1550,7 +1567,7 @@ export const CHAPTERS: Chapter[] = [
         ambientEffect: 'dust-motes',
         speaker: 'Bantay',
         text: '"But does that mean all these infections came from stray animals?" Bantay asked.',
-        background: BG.playgroundSoil,
+        background: BG.toxocaraSoil,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1571,7 +1588,7 @@ export const CHAPTERS: Chapter[] = [
         ambientEffect: 'dust-motes',
         speaker: 'Muning',
         text: '"Not necessarily," Muning replied. "Some studies examined owned or household animals rather than strays. They show that animal waste can create a public health hazard, but they do not tell us exactly how much of that hazard comes from stray animals alone."',
-        background: BG.playgroundSoil,
+        background: BG.toxocaraSoil,
         leftCharacter: {
           id: 'bantay',
           name: 'Bantay',
@@ -1700,6 +1717,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch6-3',
+        reaction: 'sad',
         action: 'perk-up',
         ambientEffect: 'dust-motes',
         speaker: 'Bantay',
@@ -1805,6 +1823,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'ch6-8',
+        reaction: 'sad',
         action: 'droop',
         ambientEffect: 'dust-motes',
         speaker: 'Bantay',
@@ -1917,6 +1936,7 @@ export const CHAPTERS: Chapter[] = [
     beats: [
       {
         id: 'ch7-1',
+        reaction: 'sad',
         action: 'droop',
         speaker: 'Bantay',
         text: 'Bantay watched the limping dog disappear around the corner. He felt a heavy feeling in his chest. "Lolo, is anyone helping them?" he asked. "Or are we the only ones who care?"',
@@ -2398,6 +2418,7 @@ export const CHAPTERS: Chapter[] = [
           name: 'Lolo Pusa',
           image: CHAR.loloWise,
           active: true,
+          placement: 'resting-low',
         },
         visualEffect: 'golden-hour',
         factId: 'tnvr-paws',
@@ -2418,13 +2439,14 @@ export const CHAPTERS: Chapter[] = [
           id: 'lolo',
           name: 'Lolo Pusa',
           image: CHAR.loloWise,
-          active: false,
+          active: true,
+          action: 'perk-up',
         },
         visualEffect: 'golden-hour',
       },
       {
         id: 'ch9-10',
-        action: 'nod',
+        action: 'perk-up',
         ambientEffect: 'golden-petals',
         speaker: 'Lolo Pusa',
         text: '"You see, little one," Lolo Pusa said, "not every stray needs a family house. Many can still live safely when schools, malls, offices, and subdivisions help take care of them. What matters is that every animal is fed, healthy, and protected."',
