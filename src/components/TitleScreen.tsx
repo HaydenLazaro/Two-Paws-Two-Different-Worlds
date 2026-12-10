@@ -11,8 +11,9 @@ import {
   X,
 } from 'lucide-react';
 import { useStory } from '../context/StoryContext';
-import { REFERENCES } from '../data/references';
+import { GROUP_9_MEMBERS, REFERENCES } from '../data/references';
 import { AudioControl } from './AudioControl';
+import { ReferenceEntry } from './ReferenceEntry';
 import { SmartImage } from './SmartImage';
 
 export interface TitleScreenProps {
@@ -149,9 +150,12 @@ export function TitleScreen({ onOpenChapterMap }: TitleScreenProps) {
           </button>
         </div>
 
-        {/* Keyboard Tip */}
+        {/* Keyboard Tip & Group 9 Credit */}
         <p className="mt-6 font-ui text-xs text-ink/60">
           Tip: Use Space, Enter, or Arrow keys to read through each chapter.
+        </p>
+        <p className="mt-2 font-ui text-[11px] font-bold tracking-[0.08em] text-sepia/75 uppercase">
+          Presented by Group 9
         </p>
       </motion.main>
 
@@ -215,16 +219,27 @@ export function TitleScreen({ onOpenChapterMap }: TitleScreenProps) {
 
                 <div>
                   <h3 className="font-display text-base font-bold tracking-[0.06em] text-ink">
-                    Historical &amp; Research References
+                    Created by Group 9
                   </h3>
-                  <ul className="mt-2.5 space-y-2.5">
-                    {REFERENCES.map((ref) => (
+                  <ul className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                    {GROUP_9_MEMBERS.map((member) => (
                       <li
-                        key={ref.id}
-                        className="rounded-lg border border-ink/10 bg-white/75 px-3.5 py-2.5 font-mono text-xs leading-relaxed text-ink/85"
+                        key={member}
+                        className="rounded-lg border border-ink/10 bg-[#F7EFE0]/70 px-3 py-1.5 font-body text-xs font-medium text-[#2B241F]"
                       >
-                        {ref.citation}
+                        {member}
                       </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 className="font-display text-base font-bold tracking-[0.06em] text-ink">
+                    Historical &amp; Research References ({REFERENCES.length})
+                  </h3>
+                  <ul className="mt-2.5 space-y-2">
+                    {REFERENCES.map((ref) => (
+                      <ReferenceEntry key={ref.id} item={ref} />
                     ))}
                   </ul>
                 </div>

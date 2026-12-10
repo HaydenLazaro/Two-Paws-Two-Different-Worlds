@@ -1,19 +1,23 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   BookMarked,
   BookOpen,
   ChevronDown,
+  ChevronUp,
   Compass,
   Home,
   PawPrint,
   RotateCcw,
+  Search,
   Sparkles,
+  Users,
 } from 'lucide-react';
 import { useStory } from '../context/StoryContext';
 import { EXPERT_PROFILES } from '../data/chapters';
-import { REFERENCES } from '../data/references';
+import { GROUP_9_MEMBERS, REFERENCES } from '../data/references';
 import { AudioControl } from './AudioControl';
+import { ReferenceEntry } from './ReferenceEntry';
 import { SmartImage } from './SmartImage';
 
 export interface EndingSummaryScreenProps {
@@ -62,6 +66,25 @@ export function EndingSummaryScreen({
   const recapSectionRef = useRef<HTMLDivElement | null>(null);
   const autoScrollAnimRef = useRef<number | null>(null);
   const userCancelledRef = useRef(false);
+
+  const [showAllReferences, setShowAllReferences] = useState(false);
+  const [referenceQuery, setReferenceQuery] = useState('');
+
+  const filteredReferences = useMemo(() => {
+    const q = referenceQuery.trim().toLowerCase();
+    if (!q) return REFERENCES;
+    return REFERENCES.filter(
+      (item) =>
+        item.citation.toLowerCase().includes(q) ||
+        (item.url?.toLowerCase().includes(q) ?? false),
+    );
+  }, [referenceQuery]);
+
+  const isFiltering = referenceQuery.trim().length > 0;
+  const visibleReferences =
+    isFiltering || showAllReferences
+      ? filteredReferences
+      : filteredReferences.slice(0, 8);
 
   const cancelAutoScroll = useCallback(() => {
     userCancelledRef.current = true;
@@ -361,25 +384,104 @@ export function EndingSummaryScreen({
             </div>
           </section>
 
-          {/* Complete References & Action Buttons */}
+          {/* Credits — Group 9 */}
           <section className="rounded-3xl border-2 border-ink/80 bg-parchment/95 p-6 shadow-lg sm:p-8">
-            <div className="flex items-center gap-2">
-              <BookMarked className="h-5 w-5 text-sepia" />
-              <h2 className="font-display text-xl font-bold tracking-[0.06em] text-ink sm:text-2xl sm:tracking-[0.08em]">
-                References &amp; Data Citations
-              </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-marigold/25 text-sepia">
+                  <Users className="h-4.5 w-4.5" />
+                </div>
+                <div>
+                  <p className="font-ui text-[11px] font-bold tracking-widest text-teal-slate uppercase">
+                    Created by Group 9
+                  </p>
+                  <h2 className="font-display text-xl font-bold tracking-[0.06em] text-ink sm:text-2xl sm:tracking-[0.08em]">
+                    Credits — Group 9
+                  </h2>
+                </div>
+              </div>
+              <span className="rounded-full border border-sepia/25 bg-[#F7EFE0] px-3 py-1 font-ui text-[11px] font-bold text-sepia">
+                GERPHIS Interactive Storyboard
+              </span>
             </div>
 
-            <ul className="mt-4 space-y-2.5">
-              {REFERENCES.map((ref) => (
+            <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {GROUP_9_MEMBERS.map((member) => (
                 <li
-                  key={ref.id}
-                  className="rounded-xl border border-ink/10 bg-[#F7EFE0]/85 px-4 py-3 font-mono text-xs leading-relaxed text-ink/85"
+                  key={member}
+                  className="flex items-center gap-2.5 rounded-2xl border border-ink/15 bg-white/85 px-4 py-3 shadow-xs"
                 >
-                  {ref.citation}
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-slate/15 text-teal-slate">
+                    <PawPrint className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="font-body text-sm font-medium text-[#2B241F]">
+                    {member}
+                  </span>
                 </li>
               ))}
             </ul>
+          </section>
+
+          {/* Complete References & Action Buttons */}
+          <section className="rounded-3xl border-2 border-ink/80 bg-parchment/95 p-6 shadow-lg sm:p-8">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-2">
+                <BookMarked className="h-5 w-5 text-sepia" />
+                <h2 className="font-display text-xl font-bold tracking-[0.06em] text-ink sm:text-2xl sm:tracking-[0.08em]">
+                  References &amp; Data Citations
+                </h2>
+                <span className="rounded-full bg-teal-slate/15 px-2.5 py-0.5 font-ui text-xs font-bold text-teal-slate">
+                  {REFERENCES.length}
+                </span>
+              </div>
+
+              {/* Quick Filter Input */}
+              <div className="relative w-full sm:w-64">
+                <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-ink/45" />
+                <input
+                  type="search"
+                  value={referenceQuery}
+                  onChange={(e) => setReferenceQuery(e.target.value)}
+                  placeholder="Filter by author, topic, year…"
+                  aria-label="Filter references"
+                  className="w-full rounded-xl border border-ink/20 bg-white/90 py-1.5 pr-3 pl-8 font-ui text-xs text-ink placeholder:text-ink/45 focus:border-teal-slate focus:outline-none"
+                />
+              </div>
+            </div>
+
+            {visibleReferences.length > 0 ? (
+              <ul className="mt-4 max-h-[32rem] space-y-2.5 overflow-y-auto pr-1">
+                {visibleReferences.map((ref) => (
+                  <ReferenceEntry key={ref.id} item={ref} />
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-4 rounded-xl border border-dashed border-ink/20 bg-white/60 px-4 py-6 text-center font-body text-xs italic text-[#2B241F]/70">
+                No references matched &ldquo;{referenceQuery}&rdquo;.
+              </p>
+            )}
+
+            {!isFiltering && filteredReferences.length > 8 && (
+              <div className="mt-4 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAllReferences((prev) => !prev)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-teal-slate/40 bg-teal-slate/10 px-5 py-2 font-ui text-xs font-bold text-teal-slate transition-colors hover:bg-teal-slate hover:text-parchment"
+                >
+                  {showAllReferences ? (
+                    <>
+                      <span>Show Fewer References</span>
+                      <ChevronUp className="h-3.5 w-3.5" />
+                    </>
+                  ) : (
+                    <>
+                      <span>View All References ({filteredReferences.length})</span>
+                      <ChevronDown className="h-3.5 w-3.5" />
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
 
             {/* Footer Action Buttons */}
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3 border-t border-ink/15 pt-6 font-ui">
